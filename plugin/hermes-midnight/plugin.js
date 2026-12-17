@@ -717,6 +717,242 @@ html:root[data-hermes-theme="hermes-midnight"]
   color: #F2F2F3;
 }
 
+/* ── Reasoning effort slider ───────────────────────────────────────────────
+   The model picker's Effort set renders a DropdownMenuRadioGroup with seven
+   DropdownMenuRadioItems (Minimal .. Ultra) inside the composer popover.
+   Turn it into a horizontal stepped track: recessed pill, halftone active
+   fill up to the checked stop, glass thumb, and compact labels beneath. */
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="dropdown-menu-content"][data-model-picker-surface="true"]:has([data-slot="dropdown-menu-radio-group"]),
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="dropdown-menu-sub-content"][data-model-picker-surface="true"]:has([data-slot="dropdown-menu-radio-group"]) {
+  width: max-content;
+  min-width: 340px;
+  max-width: 440px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"] {
+  --hm-track-top: 8px;
+  --hm-track-h: 36px;
+  --hm-col: calc((100% - 12px) / 7);
+  --hm-step: 0;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(44px, 1fr);
+  gap: 0;
+  padding: var(--hm-track-top) 6px 4px;
+  user-select: none;
+  isolation: isolate;
+}
+
+/* Recessed pill track behind the dots row. */
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"]::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: var(--hm-track-top);
+  left: 6px;
+  right: 6px;
+  height: var(--hm-track-h);
+  border-radius: 9999px;
+  background-color: #0D1126;
+  background-image: linear-gradient(180deg, rgba(7, 10, 24, 0.9), rgba(15, 20, 42, 0.66));
+  box-shadow:
+    inset 0 0 0 1px rgba(130, 150, 220, 0.11),
+    inset 0 2px 5px rgba(0, 0, 0, 0.45),
+    0 2px 10px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+/* Halftone active fill: width stops at the checked column's center. */
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"]:has(> [data-slot="dropdown-menu-radio-item"]:nth-child(1)[data-state="checked"]) {
+  --hm-step: 0.5;
+}
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"]:has(> [data-slot="dropdown-menu-radio-item"]:nth-child(2)[data-state="checked"]) {
+  --hm-step: 1.5;
+}
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"]:has(> [data-slot="dropdown-menu-radio-item"]:nth-child(3)[data-state="checked"]) {
+  --hm-step: 2.5;
+}
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"]:has(> [data-slot="dropdown-menu-radio-item"]:nth-child(4)[data-state="checked"]) {
+  --hm-step: 3.5;
+}
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"]:has(> [data-slot="dropdown-menu-radio-item"]:nth-child(5)[data-state="checked"]) {
+  --hm-step: 4.5;
+}
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"]:has(> [data-slot="dropdown-menu-radio-item"]:nth-child(6)[data-state="checked"]) {
+  --hm-step: 5.5;
+}
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"]:has(> [data-slot="dropdown-menu-radio-item"]:nth-child(7)[data-state="checked"]) {
+  --hm-step: 6.5;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: var(--hm-track-top);
+  left: 6px;
+  height: var(--hm-track-h);
+  width: calc(var(--hm-col) * var(--hm-step));
+  border-radius: 9999px 0 0 9999px;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(240, 245, 255, 0.92) 0 0.9px, transparent 1.4px),
+    radial-gradient(circle at 50% 50%, rgba(184, 206, 255, 0.7) 0 0.8px, transparent 1.3px),
+    radial-gradient(circle at 50% 50%, rgba(150, 180, 255, 0.46) 0 0.9px, transparent 1.4px),
+    linear-gradient(90deg, rgba(72, 123, 242, 0.22), rgba(72, 123, 242, 0.05));
+  background-size: 6px 6px, 9px 9px, 13px 11px, 100% 100%;
+  background-position: 0 0, 2px 3px, 5px 1px, 0 0;
+  box-shadow: inset 0 0 0 1px rgba(180, 205, 255, 0.10);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.78) 70%, rgba(0, 0, 0, 0.42));
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.78) 70%, rgba(0, 0, 0, 0.42));
+  pointer-events: none;
+  transition: width 150ms cubic-bezier(0.22, 0.8, 0.36, 1);
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"] {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  margin: 0;
+  padding: 44px 0 4px;
+  border-radius: 12px;
+  background: transparent !important;
+  color: #898AA5;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+
+/* Hide the default Radix checkmark indicator (only rendered on the checked item). */
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"] > span[data-state="checked"],
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"] > span:has(.codicon-check) {
+  display: none !important;
+}
+
+/* Discrete step dot centered in the 36px track zone. */
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"]::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 15px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #787C99;
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 1px rgba(12, 17, 38, 0.45);
+  pointer-events: none;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"]:is(
+    [data-state="checked"],
+    :has(~ [data-slot="dropdown-menu-radio-item"][data-state="checked"])
+  )::before {
+  background-color: #B9BED8;
+  box-shadow: 0 0 0 1px rgba(12, 17, 38, 0.35), 0 0 5px rgba(200, 220, 255, 0.35);
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"][data-state="checked"]::before {
+  background-color: #E6ECFF;
+  box-shadow: 0 0 6px rgba(210, 226, 255, 0.55);
+}
+
+/* Frosted glass thumb over the active dot. */
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"][data-state="checked"]::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle at 34% 28%,
+    rgba(255, 255, 255, 0.30) 0%,
+    rgba(220, 232, 255, 0.12) 38%,
+    rgba(120, 150, 230, 0.10) 68%,
+    rgba(20, 28, 60, 0.26) 100%
+  );
+  border: 1.5px solid rgba(220, 232, 255, 0.65);
+  box-shadow:
+    0 0 12px rgba(72, 123, 242, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 0 12px rgba(190, 214, 255, 0.16);
+  backdrop-filter: blur(2px) saturate(120%);
+  pointer-events: none;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"]:is(:hover, :focus, [data-highlighted]) {
+  background: transparent !important;
+  color: #C5C5D3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"][data-state="checked"] {
+  background: transparent !important;
+  color: #487BF2;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root[data-hermes-theme="hermes-midnight"]
+    [data-model-picker-surface="true"]
+    [data-slot="dropdown-menu-radio-group"]::after {
+    transition: none;
+  }
+}
+
 /* ── Scrollbars and selection ─────────────────────────────────────────────
    Base scrollbars: styles.css:1673-1701. Selection: styles.css:859-862. */
 html:root[data-hermes-theme="hermes-midnight"] *::-webkit-scrollbar-track,
@@ -748,13 +984,139 @@ html:root[data-hermes-theme="hermes-midnight"] ::selection {
 }
 `
 
+function installEffortScrub() {
+  if (typeof document === 'undefined') {
+    return () => {}
+  }
+
+  let drag = null
+
+  const isMidnight = () => document.documentElement.dataset.hermesTheme === 'hermes-midnight'
+
+  const itemsOf = (group) => Array.from(group.querySelectorAll(':scope > [data-slot="dropdown-menu-radio-item"]'))
+
+  const itemAt = (state, event) => {
+    const bounds = state.group.getBoundingClientRect()
+    if (
+      event.clientX < bounds.left - 6 ||
+      event.clientX > bounds.right + 6 ||
+      event.clientY < bounds.top - 10 ||
+      event.clientY > bounds.bottom + 10
+    ) {
+      return null
+    }
+
+    for (const item of state.items) {
+      const rect = item.getBoundingClientRect()
+      if (event.clientX >= rect.left && event.clientX <= rect.right) {
+        return item
+      }
+    }
+
+    const first = state.items[0].getBoundingClientRect()
+    const last = state.items[state.items.length - 1].getBoundingClientRect()
+    if (event.clientX < first.left) {
+      return state.items[0]
+    }
+    if (event.clientX > last.right) {
+      return state.items[state.items.length - 1]
+    }
+    return null
+  }
+
+  const onPointerDown = (event) => {
+    if (!isMidnight() || event.button !== 0) {
+      return
+    }
+
+    const target = event.target
+    if (!(target instanceof Element)) {
+      return
+    }
+
+    const group = target.closest('[data-slot="dropdown-menu-radio-group"]')
+    if (!group || !group.closest('[data-model-picker-surface="true"]')) {
+      return
+    }
+
+    const items = itemsOf(group)
+    if (!items.length) {
+      return
+    }
+
+    drag = {
+      pointerId: event.pointerId,
+      group,
+      items,
+      startX: event.clientX,
+      startY: event.clientY,
+      moved: false,
+      lastItem: itemAt({ group, items }, event)
+    }
+  }
+
+  const onPointerMove = (event) => {
+    if (!drag || event.pointerId !== drag.pointerId) {
+      return
+    }
+    if (!isMidnight() || !drag.group.isConnected) {
+      drag = null
+      return
+    }
+
+    if (!drag.moved) {
+      const dx = event.clientX - drag.startX
+      const dy = event.clientY - drag.startY
+      if (dx * dx + dy * dy < 16) {
+        return
+      }
+      drag.moved = true
+    }
+
+    const item = itemAt(drag, event)
+    if (!item || item === drag.lastItem) {
+      return
+    }
+    drag.lastItem = item
+
+    if (item.dataset.state !== 'checked') {
+      item.click()
+    }
+  }
+
+  const endDrag = (event) => {
+    if (!drag) {
+      return
+    }
+    if (event && event.pointerId !== drag.pointerId) {
+      return
+    }
+    drag = null
+  }
+
+  document.addEventListener('pointerdown', onPointerDown, true)
+  document.addEventListener('pointermove', onPointerMove, true)
+  document.addEventListener('pointerup', endDrag, true)
+  document.addEventListener('pointercancel', endDrag, true)
+
+  return () => {
+    drag = null
+    document.removeEventListener('pointerdown', onPointerDown, true)
+    document.removeEventListener('pointermove', onPointerMove, true)
+    document.removeEventListener('pointerup', endDrag, true)
+    document.removeEventListener('pointercancel', endDrag, true)
+  }
+}
+
 export default {
   id: 'hermes-midnight',
   name: 'Hermes Midnight',
   register(ctx) {
     const face = installFont()
+    const disposeEffortScrub = installEffortScrub()
 
     ctx.onDispose(() => {
+      disposeEffortScrub()
       if (face) {
         document.fonts.delete(face)
       }

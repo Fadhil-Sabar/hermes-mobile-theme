@@ -279,12 +279,23 @@ html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-co
   color: #EF4549;
 }
 
+/* Model and effort read as plain labels on the composer fill, exactly like the mic
+   button beside them: no chip box, no border at rest. The subtle pill appears only
+   on hover or while the menu is open. */
 html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-tools :is([data-tour="model-pill"], [data-testid="reasoning-pill"]) {
-  background-color: #2D2D4E;
-  border: 1px solid #353653;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
   border-radius: 9999px !important;
+  box-shadow: none !important;
   color: #F2F2F3;
   font-weight: 600;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-tools :is([data-tour="model-pill"], [data-testid="reasoning-pill"]):is(:hover, [data-state="open"], [aria-expanded="true"]) {
+  background-color: #17284E !important;
+  border-color: transparent !important;
+  border-radius: 9999px !important;
+  color: #F2F2F3;
 }
 
 html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-approvals-off {
@@ -338,14 +349,21 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-content
   color: #C5C5D3 !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button,
-html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button:hover,
-html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button[data-state="open"] {
-  background-color: #2D2D4E !important;
-  border: 1px solid #353653 !important;
+/* Same treatment for the model wrapper's own button (opens the model menu). */
+html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button {
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
   border-radius: 9999px !important;
+  box-shadow: none !important;
   color: #F2F2F3 !important;
   font-weight: 600 !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button:is(:hover, [data-state="open"], [aria-expanded="true"]) {
+  background-color: #17284E !important;
+  border-color: transparent !important;
+  border-radius: 9999px !important;
+  color: #F2F2F3 !important;
 }
 
 :root[data-hermes-theme="hermes-midnight"] [data-slot="tooltip-content"] {
@@ -1089,6 +1107,1521 @@ html:root[data-hermes-theme="hermes-midnight"] ::selection {
   background-color: rgba(72, 123, 242, 0.35);
   color: #F2F2F3;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════════════════════════
+   APPENDED PATCHES — merged from the nav/sidebar, inputs and buttons/surfaces audits.
+   Order matters: these land last, so the composer pill lock below re-asserts the
+   transparent model/effort pills over the generic [data-size][data-variant] button rules.
+   ══════════════════════════════════════════════════════════════════════════════════════════════ */
+
+/* ── A · NAV RAIL / TOPBAR / SIDEBAR SHAPES ────────────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════════════════════════════════════
+   HERMES MIDNIGHT — nav rail / sidebar / topbar & pane-header shape patch
+   Source of truth audited: /usr/local/lib/hermes-agent/apps/desktop/src
+
+   Why !important everywhere: the portal shell states its shape with deep compound selectors
+   (e.g. \`:root[data-shell='portal'] [data-slot='global-nav'] .portal-nav-row\` = 0,4,0) that
+   outrank a theme rule such as \`html:root[data-hermes-theme="…"] .portal-nav-row\` (0,3,1).
+   No base rule in portal-shell.css / portal-sidebar.css / tokens/sidebar.css uses
+   \`!important\` for border-radius, so \`!important\` here is authoritative.
+
+   Design language: circular icon buttons & single-line rows = 9999px, two-line rows = 16px,
+   cards/groups = 18–22px. Fill: #0C1B3C field / #172343 surface / #1D1D42 active-hover,
+   rim #232E50 (fields) and #353653 (cards), accent #487BF2, ink #F2F2F3 / #A5A6BA.
+   ══════════════════════════════════════════════════════════════════════════════════════════════ */
+
+/* ── 0 · Shape + fill tokens ─────────────────────────────────────────────────────────────────
+   tokens/sidebar.css:69   --portal-sidebar-row-radius: var(--portal-radius-control)  → 3px
+   tokens/sidebar.css:73   --portal-sidebar-chat-radius: var(--portal-radius-surface) → 6px
+   tokens/sidebar.css:97   --portal-sidebar-machine-radius: 12px
+   tokens/sidebar.css:108  --portal-sidebar-agent-radius: 9px
+   tokens/sidebar.css:64   --portal-sidebar-hover: var(--portal-raw-ink-4)
+   tokens/sidebar.css:77   --portal-sidebar-row-selected: var(--portal-surface-brand-selected)
+   tokens/sidebar.css:100+ agent-card fill / rule / hover / texture
+
+   Redefining the tokens fixes every row family at once — including the hover / selected
+   layers that are painted by ::before / ::after with \`border-radius: inherit\`
+   (portal-sidebar.css:912-930) and the machine card fill (portal-sidebar.css:1512-1525).
+   A 40px row with 9999px radius = a 20px end radius, exactly the card radius, so the machine
+   header hover still fills its card flush. */
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] {
+  /* rows: single-line → pill */
+  --portal-sidebar-row-radius: 9999px !important;
+  --portal-sidebar-chat-radius: 9999px !important;
+  /* cards & groups */
+  --portal-sidebar-machine-radius: 20px !important;
+  --portal-sidebar-agent-radius: 18px !important;
+  --portal-sidebar-popover-radius: 18px !important;
+  --portal-sidebar-count-radius: 9999px !important;
+  /* fills */
+  --portal-sidebar-hover: #172343 !important;
+  --portal-sidebar-press: #1D1D42 !important;
+  --portal-sidebar-row-selected: #1D1D42 !important;
+  --portal-sidebar-row-selected-rule: rgba(72, 123, 242, 0.45) !important;
+  --portal-sidebar-row-hover-rule: #353653 !important;
+  --portal-sidebar-machine-fill: #172343 !important;
+  --portal-sidebar-card: #172343 !important;
+  /* agent card: flat matte #172343 / open #1D1D42, 1px #353653 rim, no CRT texture */
+  --portal-sidebar-agent-fill: #172343 !important;
+  --portal-sidebar-agent-fill-open: #1D1D42 !important;
+  --portal-sidebar-agent-rule: #353653 !important;
+  --portal-sidebar-agent-rule-open: #353653 !important;
+  --portal-sidebar-agent-hover: #1D1D42 !important;
+  --portal-sidebar-agent-texture-opacity: 0 !important;
+  --portal-sidebar-agent-shadow: none !important;
+  /* chrome tiles (band, chat bar, pane headers, session-tab pill) */
+  --portal-surface-chrome: #0C1B3C !important;
+  --portal-surface-chrome-hover: #17284E !important;
+  --portal-surface-chrome-pressed: #1D1D42 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════════════════════
+   1 · TOPBAR / BAND / PANE-HEADER ICON BUTTONS
+   Base: portal-shell.css:224-233  \`:root[data-shell='portal'] .portal-chrome-button\`
+             border-radius: var(--portal-radius-control) = 3px   ← the \`|<-\` / \`[|]\` squares
+         components/ui/button.tsx:67-68  size \`icon-titlebar\` → \`.titlebar-icon-button\` +
+             \`rounded-[4px]\`                                      ← the other 4px squares
+         app/shell/titlebar-controls.tsx:702-767  every band tool = <Button size="icon-titlebar"
+             variant="ghost" className="portal-chrome-button">
+         app/redesign/portal-conversation-header.tsx:387-400  chat-bar tools (chats toggle \`|<-\`,
+             side-panel toggle \`[|]\`, ⌄ View) = same \`.portal-chrome-button\` + icon-titlebar
+   ══════════════════════════════════════════════════════════════════════════════════════════════ */
+
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] :is(.portal-chrome-button, .titlebar-icon-button),
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
+  :is(
+    [data-titlebar-cluster],
+    [data-slot="portal-chat-bar-tools"],
+    [data-slot="portal-chat-bar-leading"],
+    [data-panel-header],
+    .portal-session-tab,
+    [data-zone-tabstrip]
+  )
+  :is(
+    [data-slot="button"][data-size^="icon"],
+    [data-slot="zone-minimize"],
+    [data-slot^="pane-tab-scroll"],
+    .portal-simple-panel-toggle
+  ) {
+  border-radius: 9999px !important;
+}
+
+/* Resting + hover + focus-visible + press + open/expanded/selected: one circle, always.
+   (portal-shell.css:252-267 sets :hover / [data-state='open'] / [aria-expanded] /
+   [aria-current] / [aria-pressed] backgrounds — none of them may square the box back off.) */
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
+  :is(.portal-chrome-button, .titlebar-icon-button):is(
+    :hover,
+    :focus-visible,
+    :active,
+    [data-state="open"],
+    [aria-expanded="true"],
+    [aria-pressed="true"],
+    [aria-current="page"]
+  ),
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
+  :is(
+    [data-titlebar-cluster],
+    [data-slot="portal-chat-bar-tools"],
+    [data-slot="portal-chat-bar-leading"],
+    [data-panel-header],
+    .portal-session-tab,
+    [data-zone-tabstrip]
+  )
+  :is(
+    [data-slot="button"][data-size^="icon"],
+    [data-slot="zone-minimize"],
+    [data-slot^="pane-tab-scroll"],
+    .portal-simple-panel-toggle
+  ):is(:hover, :focus-visible, :active, [data-state="open"], [aria-expanded="true"], [aria-pressed="true"], [aria-current="page"]) {
+  border-radius: 9999px !important;
+}
+
+/* The band's self-drawn collapse button also carries \`.titlebar-icon-button\` alone (styles.css:12),
+   and a button rendered through \`asChild\` as an <a> keeps \`data-slot="button"\` — both covered above. */
+
+/* Spacing: adjacent 28px circles in the chat bar sat 4px apart (stage.css:114-127).
+   6px reads as a deliberate cluster instead of two touching discs. */
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="portal-chat-bar-tools"] {
+  gap: 0.375rem !important;
+  padding-inline-start: 0.375rem !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="portal-chat-bar-leading"] {
+  gap: 0.375rem !important;
+}
+
+/* Zone header: 4px between its pills (portal-shell.css:44-48). Tab strip keeps 4px; the header's
+   own leading/trailing tool lanes get the same 6px so the circles never kiss. */
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
+  :is([data-titlebar-cluster], [data-slot="portal-chat-bar-tools"], [data-slot="portal-chat-bar-leading"])
+  > :is(.portal-chrome-button, [data-slot="button"], [data-slot="portal-agent-settings"]):not(:only-child) {
+  margin-inline-start: 0 !important;
+}
+
+/* ── Session-tab pill in the band ────────────────────────────────────────────────────────────
+   portal-shell.css:1617-1631 \`.portal-session-tab-title\` = 30px pill, radius
+   var(--portal-radius-control) (3px) → a sharp tile next to circular tools. */
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-session-tab-title {
+  border-radius: 9999px !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-session-tab {
+  gap: 0.375rem !important;
+}
+
+/* ── Zone tab strip ──────────────────────────────────────────────────────────────────────────
+   portal-shell.css:1102-1114 \`[data-zone-tabstrip] [role='tab']\` radius = --portal-radius-control.
+   portal-shell.css:1213-1220 scroll chevrons: 1px transparent border + 3px radius. */
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-zone-tabstrip] [role="tab"]:is(:hover, :focus-visible, :active, [data-active="true"]),
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-zone-tabstrip] :is([data-slot="pane-tab-scroll-left"], [data-slot="pane-tab-scroll-right"]) {
+  border-radius: 9999px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════════════════════
+   2 · LEFT ICON RAIL — hover / focus / active
+   Base: portal-shell.css:469-482  \`[data-slot='global-nav'] .portal-nav-row\` (0,4,0) with
+             border-radius: var(--nav-row-radius)
+         app/chat/sidebar/simplified-global-nav.tsx:312  \`--nav-row-radius: \${8 - 2 * progress}px\`
+             → 8px when collapsed (the 40×40 icon target), 6px when expanded.
+         That 8px is the "rounded-square box" that appears on an inactive icon's hover.
+         The 40×40 collapsed row + 9999px = a true circle.
+   Base: portal-shell.css:712-725  \`[data-slot='global-nav'] .portal-chrome-button\` radius
+             var(--portal-radius-surface) = 6px (the 44px rail foot buttons).
+   Base: portal-shell.css:426-435  \`.portal-nav-search-btn\` radius 3px.
+   ══════════════════════════════════════════════════════════════════════════════════════════════ */
+
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-nav-row,
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-nav-row:is(:hover, :focus-visible, :active, [aria-expanded="true"], [aria-current="page"], [aria-pressed="true"]),
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="global-nav"] .portal-nav-row,
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="global-nav"] .portal-nav-row:is(:hover, :focus-visible, :active, [aria-expanded="true"], [aria-current="page"], [aria-pressed="true"]) {
+  border-radius: 9999px !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="global-nav"] .portal-chrome-button,
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="global-nav"] :is(button, a)[data-size][data-variant].portal-chrome-button,
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="global-nav"] .portal-chrome-button:is(:hover, :focus-visible, :active, [data-state="open"], [aria-current="page"], [aria-pressed="true"]),
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-nav-search-btn,
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-nav-search-btn:is(:hover, :focus-visible) {
+  border-radius: 9999px !important;
+}
+
+/* Hover fill + selected fill (plugin.js:411-421 states the same values but loses on
+   specificity to portal-shell.css:484-493 — 0,5,0 vs 0,4,1). Re-asserted here. */
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-nav-row:hover {
+  background-color: #172343 !important;
+  color: #F2F2F3 !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
+  .portal-nav-row:is(
+    [aria-current="page"],
+    [aria-expanded="true"][data-slot="global-nav-settings"],
+    [aria-expanded="true"][data-nav-spot="notifications"],
+    [aria-pressed="true"]
+  ) {
+  background-color: #1D1D42 !important;
+  border: 1px solid #353653 !important;
+  border-radius: 9999px !important;
+  color: #F2F2F3 !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
+  .portal-nav-row:is(
+    [aria-current="page"],
+    [aria-expanded="true"][data-slot="global-nav-settings"],
+    [aria-expanded="true"][data-nav-spot="notifications"],
+    [aria-pressed="true"]
+  )
+  .portal-nav-row-icon {
+  color: #487BF2 !important;
+}
+
+/* The rail's focus ring hugs the circle rather than a 3px rounded rect
+   (portal-shell.css:495-498 sets outline + offset). */
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-nav-row:focus-visible,
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="global-nav"] .portal-chrome-button:focus-visible {
+  outline-color: #487BF2 !important;
+  border-radius: 9999px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════════════════════
+   3 · SIDEBAR — Agents / Group chats / Folders / nested chats / section bars
+   ══════════════════════════════════════════════════════════════════════════════════════════════ */
+
+/* ── 3a · Chat, branch, group-chat and "show more" rows ──────────────────────────────────────
+   portal-sidebar.css:832-846  \`.portal-session-row, .portal-machine-row\`
+   portal-sidebar.css:885-888  \`.portal-session-row\` → --portal-sidebar-chat-radius (6px)
+   portal-sidebar.css:738-743  branch rows (32px pill on a 36px pitch)
+   portal-sidebar.css:912-930  hover/selected layers, \`border-radius: inherit\`
+   portal-sidebar.css:2036-2052 \`.portal-session-more\`
+   portal-sidebar.css:798-816  \`.portal-branch-more\`
+   portal-sidebar.css:2540-2557 \`.portal-project-row\`
+   portal-sidebar.css:2677-2687 \`.portal-project-empty-new\`
+   portal-sidebar.css:2295-2307 \`.portal-hidden-row\`
+   portal-sidebar.css:2257-2275 \`.portal-hidden-heading\` */
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    .portal-session-row,
+    .portal-machine-row,
+    .portal-branch-more,
+    .portal-session-more,
+    .portal-project-row,
+    .portal-project-empty-new,
+    .portal-hidden-row,
+    .portal-hidden-heading
+  ) {
+  border-radius: 9999px !important;
+}
+
+/* Hover / selected are painted on the pseudo layers (portal-sidebar.css:924-945). Pin their
+   radius so a base re-declaration of \`border-radius: inherit\` can never square them, and pin
+   the fills so the theme's #172343 / #1D1D42 wins over --portal-raw-ink-4 / brand-selected. */
+html:root[data-hermes-theme="hermes-midnight"] .portal-session-row::before,
+html:root[data-hermes-theme="hermes-midnight"] .portal-session-row::after {
+  border-radius: inherit !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-session-row::before {
+  background: #172343 !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-session-row::after {
+  background: #1D1D42 !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-session-row[aria-current="page"] {
+  border-radius: 9999px !important;
+  color: #F2F2F3 !important;
+}
+
+/* Nested chats inside a folder / branch keep the parent's right edge
+   (portal-sidebar.css:738-761) — the pill radius must survive the indent rules. */
+html:root[data-hermes-theme="hermes-midnight"] .portal-branch-list .portal-session-row,
+html:root[data-hermes-theme="hermes-midnight"] .portal-agent-sessions .portal-branch-list .portal-session-row,
+html:root[data-hermes-theme="hermes-midnight"] .portal-branch-list .portal-session-item[data-branch-depth="2"] > .portal-session-row,
+html:root[data-hermes-theme="hermes-midnight"] .portal-branch-list .portal-session-item[data-branch-depth="3"] > .portal-session-row,
+html:root[data-hermes-theme="hermes-midnight"] .portal-branch-list .portal-session-item[data-branch-depth="4"] > .portal-session-row {
+  border-radius: 9999px !important;
+}
+
+/* Row hover/press fills that are painted directly (not via ::before). */
+html:root[data-hermes-theme="hermes-midnight"] .portal-branch-more:hover,
+html:root[data-hermes-theme="hermes-midnight"] .portal-session-more:hover,
+html:root[data-hermes-theme="hermes-midnight"] .portal-project-empty-new:hover,
+html:root[data-hermes-theme="hermes-midnight"] .portal-hidden-row:hover {
+  background: #172343 !important;
+  border-radius: 9999px !important;
+}
+
+/* ── 3b · Group chats (canonical gateway rooms + legacy Desktop rooms) ────────────────────────
+   plugins/hermes-bots/canonical-group-row.tsx:53-68 — RowButton, Tailwind \`rounded-md\` (6px),
+   \`hover:bg-(--chrome-action-hover)\`, active \`bg-(--ui-row-active-background)\`, and a 32px
+   \`size-8 rounded-md\` icon tile. It is a TWO-LINE row (name + member line) → 16px, per the
+   Midnight language, with a 12px icon tile.
+   app/chat/sidebar/portal/portal-group-chats.tsx:207-215 — the legacy row reuses
+   \`.portal-session-row\`, so 3a already covers it. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="canonical-group-row"] {
+  border-radius: 16px !important;
+  background-color: transparent !important;
+  box-shadow: inset 0 0 0 1px transparent !important;
+  color: #F2F2F3 !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="canonical-group-row"]:hover {
+  background-color: #172343 !important;
+  box-shadow: inset 0 0 0 1px #353653 !important;
+  border-radius: 16px !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="canonical-group-row"]:is([aria-current="page"], [data-active="true"]) {
+  background-color: #1D1D42 !important;
+  box-shadow: inset 0 0 0 1px #353653 !important;
+  border-radius: 16px !important;
+  color: #F2F2F3 !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="canonical-group-row"]:focus-visible {
+  border-radius: 16px !important;
+  outline-color: #487BF2 !important;
+}
+
+/* The row's leading icon box (canonical-group-row.tsx:64-68: 34px slot + 32px tile). */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="canonical-group-row"] > span:first-child > span {
+  border-radius: 12px !important;
+  background-color: #172343 !important;
+  box-shadow: inset 0 0 0 1px #353653 !important;
+  color: #A5A6BA !important;
+}
+
+/* The legacy row's leading glyph has no box of its own (portal-sidebar.css:1134-1137). */
+html:root[data-hermes-theme="hermes-midnight"] .portal-group-icon {
+  color: #A5A6BA !important;
+}
+
+/* ── 3c · "This device" machine card + its heading ───────────────────────────────────────────
+   portal-sidebar.css:1512-1525 \`[data-slot='gateway-group']\` card: --machine-radius (12px) +
+        --machine-fill; its heading bleeds over the card pad and takes the card's radius.
+   portal-sidebar.css:1271-1288 \`[data-slot='gateway-heading']\` / \`.portal-machine-row\`
+        radius --portal-sidebar-row-radius, hover \`--portal-sidebar-hover\`.
+   Tokens above give 20px card + #172343 fill; the 40px heading with 9999px ends at exactly
+   20px, so a hovered closed card and its stadium heading share one silhouette. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="gateway-group"] {
+  border-radius: 20px !important;
+  background: #172343 !important;
+  box-shadow: inset 0 0 0 1px #353653 !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="gateway-group"] > [data-slot="gateway-heading"] {
+  border-radius: 20px !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="gateway-group"][data-open="true"] > [data-slot="gateway-heading"] {
+  border-radius: 20px 20px 0 0 !important;
+}
+
+/* The agent list inside an open card takes that card's top corners (portal-sidebar.css:681-699). */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="agent-section"] .portal-section-scroll {
+  border-radius: 20px 20px 0 0 !important;
+}
+
+/* ── 3d · Agent cards ("Joji — 4 projects · 313 chats") ──────────────────────────────────────
+   portal-sidebar.css:1618-1645 \`[data-slot='agent-heading']\` radius 9px, colour-mix fill,
+   CRT texture ::before at 5%, outline 1px --portal-agent-card-rule.
+   Tokens above: 18px, #172343 / #1D1D42, #353653 rim, texture off. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="agent-heading"] {
+  border-radius: 18px !important;
+  background: #172343 !important;
+  box-shadow: none !important;
+  outline: 1px solid #353653 !important;
+  outline-offset: -1px !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="agent-heading"][data-active-agent] {
+  background: #1D1D42 !important;
+  border-radius: 18px !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="agent-heading"]:hover {
+  background: #1D1D42 !important;
+  border-radius: 18px !important;
+}
+
+/* The card's CRT texture layer must not re-paint a square behind the rounded card. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="agent-heading"]::before {
+  border-radius: inherit !important;
+  opacity: 0 !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="agent-heading"]:has(.portal-agent-chat:focus-visible) {
+  border-radius: 18px !important;
+  outline-color: #487BF2 !important;
+}
+
+/* ── 3e · Circular icon buttons in the sidebar (…, +, ^, ⌄, ⚙) ──────────────────────────────
+   portal-sidebar.css:1183-1193  \`.portal-row-action\`        28px, radius 3px
+   portal-sidebar.css:1768-1776  \`.portal-agent-collapse\` / \`.portal-agent-new\` /
+                                 \`.portal-agent-menu-trigger\` 24px, radius 3px
+   portal-sidebar.css:1811-1816  \`.portal-agent-collapse-hold\`
+   portal-sidebar.css:624-632    \`.portal-section-action\`    24px, radius 3px
+   portal-sidebar.css:563-572    \`.portal-section-title\`
+   portal-sidebar.css:1344-1352  \`.portal-device-add\`        28px
+   portal-sidebar.css:1398+      \`.portal-device-caret\`
+   portal-sidebar.css:1460-1466  \`.portal-status-more\`       28px, radius 6px
+   portal-sidebar.css:2619-2625  \`.portal-project-action-btn\`
+   portal-sidebar.css:2368-2374  \`.portal-hidden-show\`
+   portal-sidebar.css:2845        \`.portal-device-menu-close\` */
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    .portal-row-action,
+    .portal-agent-collapse,
+    .portal-agent-collapse-hold,
+    .portal-agent-new,
+    .portal-agent-menu-trigger,
+    .portal-section-action,
+    .portal-section-title,
+    .portal-device-add,
+    .portal-device-caret,
+    .portal-device-menu-close,
+    .portal-status-more,
+    .portal-machine-status,
+    .portal-project-action-btn,
+    .portal-project-actions > button,
+    .portal-hidden-show,
+    .portal-sidebar-search-toggle,
+    .portal-sidebar-search-row,
+    .portal-new-session
+  ) {
+  border-radius: 9999px !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    .portal-row-action,
+    .portal-agent-collapse,
+    .portal-agent-collapse-hold,
+    .portal-agent-new,
+    .portal-agent-menu-trigger,
+    .portal-section-action,
+    .portal-section-title,
+    .portal-device-add,
+    .portal-device-caret,
+    .portal-device-menu-close,
+    .portal-status-more,
+    .portal-machine-status,
+    .portal-project-action-btn,
+    .portal-project-actions > button,
+    .portal-hidden-show,
+    .portal-sidebar-search-toggle
+  ):is(:hover, :focus-visible, :active, [data-state="open"], [aria-expanded="true"], [aria-pressed="true"]) {
+  border-radius: 9999px !important;
+}
+
+/* New chat's inner button keeps the pill clip of its parent (portal-sidebar.css:189-197 sets
+   \`border-radius: 0\` so the two halves meet flat — the parent's 9999px + overflow:hidden holds). */
+html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar .portal-new-session > button {
+  border-radius: 0 !important;
+}
+
+/* ── 3f · Section headers, bulk / filter bars, misc sidebar rows ─────────────────────────────
+   portal-sidebar.css:554-561   \`.portal-section-header\` (no fill; radius inherited by children)
+   portal-sidebar.css:123-136   \`.portal-sidebar-filter-bar\`  radius 3px + fill
+   portal-sidebar.css:2514+     \`.portal-project-import-banner\` (radius 3px via row token — a
+                                full-width notice, kept soft-square on purpose)
+   portal-sidebar.css:590-602   \`.portal-section-count\`        radius 10px badge */
+html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar-filter-bar {
+  border-radius: 9999px !important;
+  background: #172343 !important;
+  box-shadow: inset 0 0 0 1px #353653 !important;
+  color: #A5A6BA !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-project-import-banner {
+  border-radius: 14px !important;
+  background: #172343 !important;
+  box-shadow: inset 0 0 0 1px #353653 !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-section-count {
+  border-radius: 9999px !important;
+}
+
+/* Section captions read as text, not boxes — no square hover plate. (\`.portal-hidden-heading\` is
+   sticky and must stay OPAQUE — portal-sidebar.css:2268 — so only its radius is forced here.) */
+html:root[data-hermes-theme="hermes-midnight"] .portal-section-header {
+  border-radius: 9999px !important;
+  background: transparent !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-hidden-heading {
+  border-radius: 9999px !important;
+  background: var(--portal-sidebar-background) !important;
+}
+
+/* Pinned shelf / hidden tray drop targets and the per-section focus ring
+   (portal-sidebar.css:535-539 border-radius: --portal-radius-control). */
+html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar .portal-section[data-session-drop-hover="true"] {
+  border-radius: 16px !important;
+  outline-color: #487BF2 !important;
+}
+
+/* Empty-pin invitation card (portal-sidebar.css:2403-2418). */
+html:root[data-hermes-theme="hermes-midnight"] .portal-pinned-empty {
+  border-radius: 16px !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-pinned-empty-icon {
+  border-radius: 9999px !important;
+}
+
+/* ── 3g · Device dropdown rows (HADESK-435) ──────────────────────────────────────────────────
+   portal-sidebar.css:2968+ \`.portal-device-action\` 36px rows, radius 6px → soft-square inside
+   the 18px popover, per the two-line-row rule. */
+html:root[data-hermes-theme="hermes-midnight"] .portal-device-action {
+  border-radius: 12px !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-device-action:hover {
+  background: #172343 !important;
+  border-radius: 12px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════════════════════
+   4 · Keyboard focus parity — every pill keeps its pill ring (Chromium follows border-radius
+       for \`outline\`, so these only fix offsets/colour, never the shape).
+   ══════════════════════════════════════════════════════════════════════════════════════════════ */
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(.portal-session-row, .portal-project-row, .portal-session-more, .portal-branch-more, .portal-hidden-row):focus-visible {
+  border-radius: 9999px !important;
+  outline-color: #487BF2 !important;
+}
+
+/* ── B · FLAT MATTE INPUTS, SEARCH, TEXTAREA, SELECT TRIGGERS ──────────────────────────────── */
+/* ════════════════════════════════════════════════════════════════════════════
+   Hermes Midnight — flat matte input patch
+   Scope: every single-line input, search bar, textarea, select trigger and
+   combobox trigger in Hermes Desktop (apps/desktop/src).
+
+   Design language
+     resting fill    #0C1B3C   (flat solid — no gradient, no blur, no shadow)
+     resting border  1px solid #232E50
+     focus border    1px solid rgba(72, 123, 242, 0.55), box-shadow none
+     placeholder     #6E7B9B
+     text            #F2F2F3
+     radii           single-line / search / select-trigger = 9999px pill,
+                     compact + inline sizes (data-field-size xs|sm) = 14px,
+                     multi-line textarea = 18px
+
+   Notes on specificity
+     · Every rule is prefixed html:root[data-hermes-theme="hermes-midnight"].
+     · Rules are unlayered, so they beat Tailwind utilities (@layer utilities)
+       and the components layer without !important.
+     · plugin.js already ships (0,3,1)-weight rules for .mp-search /
+       .mp-search-input and a (0,5,1) rule for the dialog-scoped
+       [data-slot="command-input-wrapper"]. Where this file must win irrespective
+       of stylesheet order, a repeated :is(.same-class) is appended — that is a
+       deliberate specificity bump, not a typo, and it does not widen the match.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+html:root[data-hermes-theme="hermes-midnight"] {
+  --hm-field-fill: #0c1b3c;
+  --hm-field-stroke: #232e50;
+  --hm-field-stroke-hover: #2c3a5e;
+  --hm-field-stroke-focus: rgba(72, 123, 242, 0.55);
+  --hm-field-focus-ring: rgba(72, 123, 242, 0.35);
+  --hm-field-placeholder: #6e7b9b;
+  --hm-field-text: #f2f2f3;
+  --hm-field-invalid: rgba(239, 69, 73, 0.65);
+  --hm-field-radius: 9999px;
+  --hm-field-radius-compact: 14px;
+  --hm-field-radius-multiline: 18px;
+}
+
+/* ── Shared control chrome ───────────────────────────────────────────────────
+   components/ui/control.ts:10-25 (.desktop-input-chrome) is the single source of
+   truth for Input, Textarea and SelectTrigger visual chrome; it is painted by
+   styles.css:1616-1652 with a translucent color-mix fill, a tinted border and
+   --dt-input-inset shadow. Replace all three with the flat matte recipe. */
+html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome {
+  background: var(--hm-field-fill);
+  background-image: none;
+  border: 1px solid var(--hm-field-stroke);
+  box-shadow: none;
+  color: var(--hm-field-text);
+  transition:
+    border-color 140ms ease-out,
+    background-color 140ms ease-out;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:hover {
+  background: var(--hm-field-fill);
+  border-color: var(--hm-field-stroke-hover);
+  box-shadow: none;
+}
+
+/* data-state='open' keeps a select trigger looking focused while its dropdown
+   owns the focus (styles.css:1627-1635 does the same for the stock theme). */
+html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:focus,
+html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:focus-within,
+html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome[data-state="open"] {
+  background: var(--hm-field-fill);
+  border-color: var(--hm-field-stroke-focus);
+  box-shadow: none;
+  outline: none;
+}
+
+/* Keyboard-only faint ring, the accessibility allowance for a shadowless theme. */
+html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:focus-visible {
+  box-shadow: 0 0 0 1px var(--hm-field-focus-ring);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome[aria-invalid="true"],
+html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome[aria-invalid="true"]:hover {
+  border-color: var(--hm-field-invalid);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome::placeholder {
+  color: var(--hm-field-placeholder);
+  opacity: 1;
+}
+
+/* Adorned fields: the wrapper owns the chrome, the inner <input> stays invisible
+   (components/ui/input.tsx:29-45, data-field="bare"). */
+html:root[data-hermes-theme="hermes-midnight"] [data-field="bare"] {
+  background: transparent;
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-field="bare"]::placeholder {
+  color: var(--hm-field-placeholder);
+  opacity: 1;
+}
+
+/* ── Portal field contract (page surfaces, dialogs, cards) ───────────────────
+   portal-controls.css:252-474 owns border, radius and fill for every field on a
+   page surface, a dialog or a card — (0,7,0) at rest, (0,8,0) on focus, (0,9,0)
+   when invalid+focus. No plain [data-slot] rule can outrank that, so this block
+   repeats the exact ancestor chain (it therefore matches the same nodes) plus a
+   :is([data-slot]) term every one of those fields genuinely carries. That term
+   is the one-step specificity lift that lets the matte recipe win without
+   !important. */
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-page-surface],
+    [data-zone-page],
+    [data-slot="dialog-content"],
+    .portal-card,
+    .global-settings-card,
+    .agent-settings-card,
+    .global-settings-disclosure
+  )
+  :is([data-slot="input"], [data-slot="input-group"], [data-slot="textarea"]):is([data-slot]):not(
+    [data-field="bare"]
+  ):not([data-slot="input-group"] [data-slot="input"]) {
+  border: 1px solid var(--hm-field-stroke);
+  border-radius: var(--hm-field-radius);
+  background: var(--hm-field-fill);
+  background-image: none;
+  box-shadow: none;
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-page-surface],
+    [data-zone-page],
+    [data-slot="dialog-content"],
+    .portal-card,
+    .global-settings-card,
+    .agent-settings-card,
+    .global-settings-disclosure
+  )
+  :is([data-slot="input"], [data-slot="input-group"], [data-slot="textarea"]):is([data-slot]):not(
+    [data-field="bare"]
+  ):not([data-slot="input-group"] [data-slot="input"]):hover {
+  border-color: var(--hm-field-stroke-hover);
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-page-surface],
+    [data-zone-page],
+    [data-slot="dialog-content"],
+    .portal-card,
+    .global-settings-card,
+    .agent-settings-card,
+    .global-settings-disclosure
+  )
+  :is([data-slot="input"], [data-slot="input-group"], [data-slot="textarea"]):is([data-slot]):not(
+    [data-field="bare"]
+  ):not([data-slot="input-group"] [data-slot="input"]):is(
+    :focus-visible,
+    :focus-within,
+    [data-state="open"]
+  ) {
+  border-color: var(--hm-field-stroke-focus);
+  box-shadow: none;
+  outline: none;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-page-surface],
+    [data-zone-page],
+    [data-slot="dialog-content"],
+    .portal-card,
+    .global-settings-card,
+    .agent-settings-card,
+    .global-settings-disclosure
+  )
+  :is([data-slot="input"], [data-slot="input-group"], [data-slot="textarea"]):is([data-slot]):not(
+    [data-field="bare"]
+  ):not([data-slot="input-group"] [data-slot="input"])::placeholder {
+  color: var(--hm-field-placeholder);
+  opacity: 1;
+}
+
+/* Compact + inline sizes keep a 14px corner instead of a full pill. */
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-page-surface],
+    [data-zone-page],
+    [data-slot="dialog-content"],
+    .portal-card,
+    .global-settings-card,
+    .agent-settings-card,
+    .global-settings-disclosure
+  )
+  :is([data-slot="input"], [data-slot="input-group"])[data-field-size="xs"]:is([data-slot]):not(
+    [data-field="bare"]
+  ):not([data-slot="input-group"] [data-slot="input"]),
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-page-surface],
+    [data-zone-page],
+    [data-slot="dialog-content"],
+    .portal-card,
+    .global-settings-card,
+    .agent-settings-card,
+    .global-settings-disclosure
+  )
+  :is([data-slot="input"], [data-slot="input-group"])[data-field-size="sm"]:is([data-slot]):not(
+    [data-field="bare"]
+  ):not([data-slot="input-group"] [data-slot="input"]) {
+  border-radius: var(--hm-field-radius-compact);
+}
+
+/* Multi-line fields inside the same contract get the 18px corner. */
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-page-surface],
+    [data-zone-page],
+    [data-slot="dialog-content"],
+    .portal-card,
+    .global-settings-card,
+    .agent-settings-card,
+    .global-settings-disclosure
+  )
+  [data-slot="textarea"]:is([data-slot="textarea"]):not([data-field="bare"]):not(
+    [data-slot="input-group"] [data-slot="input"]
+  ):is([data-slot="textarea"]) {
+  border-radius: var(--hm-field-radius-multiline);
+}
+
+/* Select triggers inside the contract (stock: portal-controls.css:454-488). */
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-page-surface],
+    [data-zone-page],
+    [data-slot="dialog-content"],
+    .portal-card,
+    .global-settings-card,
+    .agent-settings-card,
+    .global-settings-disclosure
+  )
+  [data-slot="select-trigger"]:is([data-slot="select-trigger"]):not([data-field="bare"]):not(
+    [data-slot="input-group"] [data-slot="input"]
+  ) {
+  border: 1px solid var(--hm-field-stroke);
+  border-radius: var(--hm-field-radius);
+  background: var(--hm-field-fill);
+  background-image: none;
+  box-shadow: none;
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-page-surface],
+    [data-zone-page],
+    [data-slot="dialog-content"],
+    .portal-card,
+    .global-settings-card,
+    .agent-settings-card,
+    .global-settings-disclosure
+  )
+  [data-slot="select-trigger"]:is([data-slot="select-trigger"]):not([data-field="bare"]):not(
+    [data-slot="input-group"] [data-slot="input"]
+  ):hover {
+  border-color: var(--hm-field-stroke-hover);
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-page-surface],
+    [data-zone-page],
+    [data-slot="dialog-content"],
+    .portal-card,
+    .global-settings-card,
+    .agent-settings-card,
+    .global-settings-disclosure
+  )
+  [data-slot="select-trigger"]:is([data-slot="select-trigger"]):not([data-field="bare"]):not(
+    [data-slot="input-group"] [data-slot="input"]
+  ):is(:focus-visible, :focus-within, [data-state="open"]) {
+  border-color: var(--hm-field-stroke-focus);
+  box-shadow: none;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-page-surface],
+    [data-zone-page],
+    [data-slot="dialog-content"],
+    .portal-card,
+    .global-settings-card,
+    .agent-settings-card,
+    .global-settings-disclosure
+  )
+  [data-slot="select-trigger"][data-field-size="xs"]:is([data-slot="select-trigger"]):not(
+    [data-slot="input-group"] [data-slot="input"]
+  ),
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-page-surface],
+    [data-zone-page],
+    [data-slot="dialog-content"],
+    .portal-card,
+    .global-settings-card,
+    .agent-settings-card,
+    .global-settings-disclosure
+  )
+  [data-slot="select-trigger"][data-field-size="sm"]:is([data-slot="select-trigger"]):not(
+    [data-slot="input-group"] [data-slot="input"]
+  ) {
+  border-radius: var(--hm-field-radius-compact);
+}
+
+/* Invalid fields keep the danger rim through hover and focus (stock:
+   portal-controls.css:401-441, (0,8,0) and (0,9,0)). */
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-page-surface],
+    [data-zone-page],
+    [data-slot="dialog-content"],
+    .portal-card,
+    .global-settings-card,
+    .agent-settings-card,
+    .global-settings-disclosure
+  )
+  :is(
+    [data-slot="input"]:not([data-field="bare"]):not([data-slot="input-group"] [data-slot="input"]),
+    [data-slot="input-group"]:not([data-field="bare"]),
+    [data-slot="textarea"]:not([data-field="bare"]),
+    [data-slot="select-trigger"]
+  ):is([data-slot]):is([aria-invalid="true"], :has(> [aria-invalid="true"])) {
+  border-color: var(--hm-field-invalid);
+  box-shadow: none;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-page-surface],
+    [data-zone-page],
+    [data-slot="dialog-content"],
+    .portal-card,
+    .global-settings-card,
+    .agent-settings-card,
+    .global-settings-disclosure
+  )
+  :is(
+    [data-slot="input"]:not([data-field="bare"]):not([data-slot="input-group"] [data-slot="input"]),
+    [data-slot="input-group"]:not([data-field="bare"]),
+    [data-slot="textarea"]:not([data-field="bare"]),
+    [data-slot="select-trigger"]
+  ):is([data-slot]):is([aria-invalid="true"], :has(> [aria-invalid="true"])):is(
+    :focus-visible,
+    :focus-within,
+    [data-state="open"]
+  ) {
+  border-color: var(--hm-field-invalid);
+  box-shadow: none;
+}
+
+/* ── Radii: single-line controls → pill ──────────────────────────────────────
+   controlVariants hard-codes rounded-[2.5px] (control.ts:11); the redesign
+   fields size themselves by data-field-size (portal-controls.css:339-399), so
+   compact sizes keep a 14px corner instead of a full pill. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="input"]:not([data-field="bare"]),
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="input-group"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="select-trigger"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="searchable-select-trigger"],
+html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome {
+  border-radius: var(--hm-field-radius);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="input"][data-field-size="xs"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="input"][data-field-size="sm"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="input-group"][data-field-size="xs"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="input-group"][data-field-size="sm"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="select-trigger"][data-field-size="xs"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="select-trigger"][data-field-size="sm"] {
+  border-radius: var(--hm-field-radius-compact);
+}
+
+/* ── Radii: multi-line → 18px ────────────────────────────────────────────────
+   components/ui/textarea.tsx:15 keeps min-h-16; only the corners change. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="textarea"] {
+  border-radius: var(--hm-field-radius-multiline);
+  background: var(--hm-field-fill);
+  background-image: none;
+  border: 1px solid var(--hm-field-stroke);
+  box-shadow: none;
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="textarea"]::placeholder {
+  color: var(--hm-field-placeholder);
+  opacity: 1;
+}
+
+/* Select trigger placeholder state (discriminator: data-placeholder, set by
+   Radix on an empty SelectValue). */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="select-trigger"][data-placeholder] {
+  color: var(--hm-field-placeholder);
+}
+
+/* ── Shared search field ─────────────────────────────────────────────────────
+   components/ui/search-field.tsx:93-154 ships two variants on the same
+   [data-slot="search-field"] wrapper:
+     variant="box"       → the wrapper is the pill, the <input> is transparent
+     variant="underline" → transparent, 1px bottom rule only, recedes at rest
+   Never paint the inner <input>: the wrapper owns the chrome. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="search-field"] {
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="search-field"] > input {
+  background: transparent;
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="search-field"] > input::placeholder {
+  color: var(--hm-field-placeholder);
+  opacity: 1;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="search-field"][data-variant="box"]:is(
+    [data-slot="search-field"]
+  ) {
+  background: var(--hm-field-fill);
+  background-image: none;
+  border: 1px solid var(--hm-field-stroke);
+  border-radius: var(--hm-field-radius);
+  box-shadow: none;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="search-field"][data-variant="box"]:is([data-slot="search-field"]):hover {
+  border-color: var(--hm-field-stroke-hover);
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="search-field"][data-variant="box"]:is([data-slot="search-field"]):focus-within {
+  border-color: var(--hm-field-stroke-focus);
+  box-shadow: none;
+}
+
+/* Sidebar session search (portal-sidebar-head.tsx:147-187 → SearchField with
+   containerClassName="portal-sidebar-search"; stock look in
+   portal-sidebar.css:352-370 as a 3px-rim bare row). Make it the same pill. */
+html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar-search {
+  background: var(--hm-field-fill);
+  border: 1px solid var(--hm-field-stroke);
+  border-radius: var(--hm-field-radius);
+  box-shadow: none;
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar-search:hover {
+  background: var(--hm-field-fill);
+  border-color: var(--hm-field-stroke-hover);
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar-search:focus-within {
+  background: var(--hm-field-fill);
+  border-color: var(--hm-field-stroke-focus);
+  box-shadow: none;
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar-search > input::placeholder {
+  color: var(--hm-field-placeholder);
+  opacity: 1;
+}
+
+/* Page-level Settings search sits in [data-slot="settings-page-search"] and
+   inherits the box variant above (portal-controls.css:774-791 only touches its
+   glyph size + ink). */
+
+/* ── Command palette / picker search ─────────────────────────────────────────
+   components/ui/command.tsx:42-83. The 'default' variant wrapper carries the
+   leading SearchIcon (line 71) and a bottom-only rule; the 'menu' variant
+   (line 45-63) is a bare row inside a popover. Target the icon-bearing palette
+   wrapper for the pill so menu pickers keep their flat row. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="command-input-wrapper"]:has(> svg) {
+  height: 2.75rem;
+  border: 1px solid var(--hm-field-stroke);
+  border-radius: var(--hm-field-radius);
+  background: var(--hm-field-fill);
+  background-image: none;
+  box-shadow: none;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="command-input-wrapper"]:has(> svg):focus-within {
+  border-color: var(--hm-field-stroke-focus);
+}
+
+/* Dialog palette (Cmd+K overlay, model picker dialog): identical look, bumped
+   past plugin.js's (0,5,1) dialog-scoped rule. */
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="dialog-content"]:has([data-slot="command"])
+  [data-slot="command-input-wrapper"]:is([data-slot="command-input-wrapper"]) {
+  border: 1px solid var(--hm-field-stroke);
+  border-radius: var(--hm-field-radius);
+  background: var(--hm-field-fill);
+  background-image: none;
+  box-shadow: none;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="dialog-content"]:has([data-slot="command"])
+  [data-slot="command-input-wrapper"]:is([data-slot="command-input-wrapper"]):focus-within,
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="dialog-content"]:has([data-slot="command"])
+  [data-slot="command-input-wrapper"]:is([data-slot="command-input-wrapper"]):has(> input:focus) {
+  border-color: var(--hm-field-stroke-focus);
+}
+
+/* The palette input itself is always borderless — its wrapper is the pill. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="command-input"] {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="command-input"]::placeholder {
+  color: var(--hm-field-placeholder);
+  opacity: 1;
+}
+
+/* 'menu' variant: a hairline row, not a box — keep it borderless, recolor only. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="command-input-wrapper"]:not(:has(> svg)) {
+  border-color: var(--hm-field-stroke);
+}
+
+/* ── Model picker filter search ──────────────────────────────────────────────
+   app/shell/model-picker/filter-controls.tsx:272-286 (.mp-search,
+   .mp-search-icon, .mp-search-input) styled stock in
+   model-picker-filters.css:29-65. plugin.js already repaints it with the old
+   midnight palette (#0C0C2C / #353653), hence the specificity bump below. */
+html:root[data-hermes-theme="hermes-midnight"] .mp-search:is(.mp-search) {
+  border: 1px solid var(--hm-field-stroke);
+  border-radius: var(--hm-field-radius);
+  background: var(--hm-field-fill);
+  background-image: none;
+  box-shadow: none;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-search:is(.mp-search):hover {
+  border-color: var(--hm-field-stroke-hover);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-search:is(.mp-search):has(:focus-visible),
+html:root[data-hermes-theme="hermes-midnight"] .mp-search:is(.mp-search):focus-within {
+  border-color: var(--hm-field-stroke-focus);
+  box-shadow: none;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-search-icon:is(.mp-search-icon) {
+  color: var(--hm-field-placeholder);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-search-input:is(.mp-search-input) {
+  background: transparent;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-search-input:is(.mp-search-input)::placeholder {
+  color: var(--hm-field-placeholder);
+  opacity: 1;
+}
+
+/* ── Catalog / messages filter search ────────────────────────────────────────
+   app/capabilities/connectors/redesign/connections-filter.tsx:245-259 and
+   app/messaging/portal-list.tsx:183-195 (.conn-search / .msg-search +
+   .conn-search-icon / .conn-search-clear), stock in connections.css:165-229. */
+html:root[data-hermes-theme="hermes-midnight"] .conn-search {
+  border: 1px solid var(--hm-field-stroke);
+  border-radius: var(--hm-field-radius);
+  background: var(--hm-field-fill);
+  background-image: none;
+  box-shadow: none;
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .conn-search:hover {
+  border-color: var(--hm-field-stroke-hover);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .conn-search:focus-within {
+  border-color: var(--hm-field-stroke-focus);
+  box-shadow: none;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .conn-search-icon {
+  color: var(--hm-field-placeholder);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .conn-search > input,
+html:root[data-hermes-theme="hermes-midnight"] .conn-search input {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .conn-search input::placeholder {
+  color: var(--hm-field-placeholder);
+  opacity: 1;
+}
+
+/* The Connections page sticky bar re-declares this field's corner and rim at
+   (0,5,0) (page-search-shell.css:397-404), so it needs its own step. */
+html:root[data-hermes-theme="hermes-midnight"]
+  .page-redesigned
+  .portal-page-sticky-controls
+  .conn-search:is(.conn-search) {
+  border-color: var(--hm-field-stroke);
+  border-radius: var(--hm-field-radius);
+  background: var(--hm-field-fill);
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  .page-redesigned
+  .portal-page-sticky-controls
+  .conn-search:is(.conn-search):focus-within {
+  border-color: var(--hm-field-stroke-focus);
+}
+
+/* ── Settings home header search ─────────────────────────────────────────────
+   app/settings/settings-home.tsx:107-123 — a field-shaped <button> that opens
+   the ⌘K settings palette (stock: global-overviews.css:1165-1192). */
+html:root[data-hermes-theme="hermes-midnight"] .settings-home-search {
+  border: 1px solid var(--hm-field-stroke);
+  border-radius: var(--hm-field-radius);
+  background: var(--hm-field-fill);
+  background-image: none;
+  box-shadow: none;
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .settings-home-search:hover {
+  border-color: var(--hm-field-stroke-hover);
+  background: var(--hm-field-fill);
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .settings-home-search:focus-visible {
+  outline: none;
+  border-color: var(--hm-field-stroke-focus);
+  box-shadow: 0 0 0 1px var(--hm-field-focus-ring);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .settings-home-search-label {
+  color: var(--hm-field-placeholder);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .settings-home-search-hint {
+  color: var(--hm-field-placeholder);
+}
+
+/* ── Agent scope popover search ──────────────────────────────────────────────
+   app/settings/profile-scope.tsx:139-156 (.portal-scope-search +
+   .portal-scope-search-input, stock in global-overviews.css:1346-1370). The
+   popover row keeps its hairline; only ink and the focus tint change. */
+html:root[data-hermes-theme="hermes-midnight"] .portal-scope-search {
+  border-bottom-color: var(--hm-field-stroke);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-scope-search:focus-within {
+  border-bottom-color: var(--hm-field-stroke-focus);
+  box-shadow: none;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-scope-search-input {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-scope-search-input::placeholder {
+  color: var(--hm-field-placeholder);
+  opacity: 1;
+}
+
+/* ── In-menu filter input ────────────────────────────────────────────────────
+   components/ui/dropdown-menu.tsx:196-242 (DropdownMenuSearch): a borderless
+   row inside a menu — nothing to paint, only ink and the focus hairline. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-search"] {
+  box-shadow: none;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-search"] > input {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-search"] > input::placeholder {
+  color: var(--hm-field-placeholder);
+  opacity: 1;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="dropdown-menu-search"]:has(> input:focus) {
+  box-shadow: inset 0 -1px 0 var(--hm-field-stroke-focus);
+}
+
+/* ── Find-in-page bar ────────────────────────────────────────────────────────
+   components/find-bar.tsx:294-320: the floating bar is the surface, so the
+   search input stays transparent and borderless inside it. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="find-bar"] input {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--hm-field-text);
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="find-bar"] input::placeholder {
+  color: var(--hm-field-placeholder);
+  opacity: 1;
+}
+
+/* ── Disabled fields stay flat ───────────────────────────────────────────────
+   Tailwind's disabled:opacity-50 (control.ts:11) is kept, but the matte rim
+   must not advertise a hover affordance while the field is inert. */
+html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:disabled,
+html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:disabled:hover {
+  background: var(--hm-field-fill);
+  border-color: var(--hm-field-stroke);
+  box-shadow: none;
+}
+
+/* ── High-contrast + reduced-motion guardrails ───────────────────────────────*/
+@media (forced-colors: active) {
+  html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:focus-visible,
+  html:root[data-hermes-theme="hermes-midnight"] [data-slot="search-field"][data-variant="box"]:has(> input:focus-visible),
+  html:root[data-hermes-theme="hermes-midnight"] [data-slot="command-input-wrapper"]:has(> input:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome {
+    transition: none;
+  }
+}
+
+/* ── C · BUTTONS / BADGES / DIALOGS / PANES ────────────────────────────────────────────────── */
+/* Hermes Midnight — Buttons, Badges, Dialogs, Cards & Pane Controls Patch
+ * All selectors prefixed with html:root[data-hermes-theme="hermes-midnight"]
+ */
+
+/* 1. Shared Button Primitives (src/components/ui/button.tsx) */
+html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size][data-variant]:not([data-variant="grip"]):not([data-variant="link"]):not([data-variant="text"]):not([data-variant="textStrong"]):not([data-slot="segmented-control"] *) {
+  border-radius: 9999px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size][data-variant="default"] {
+  background-color: #487BF2;
+  color: #F2F2F3;
+  border-radius: 9999px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size][data-variant="default"]:hover {
+  background-color: #5A8AF5;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size]:is([data-variant="secondary"], [data-variant="outline"], [data-variant="chip"]) {
+  background-color: #172343;
+  border: 1px solid #353653;
+  box-shadow: none;
+  color: #F2F2F3;
+  border-radius: 9999px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size]:is([data-variant="secondary"], [data-variant="outline"], [data-variant="chip"]):hover {
+  background-color: #1D1D42;
+  border-color: #353653;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size][data-variant="ghost"] {
+  background-color: transparent;
+  border-color: transparent;
+  border-radius: 9999px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size][data-variant="ghost"]:hover {
+  background-color: #17284E;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size^="icon"][data-variant] {
+  border-radius: 9999px;
+}
+
+/* 2. Badges & Chips (src/components/ui/badge.tsx) */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="badge"] {
+  border-radius: 9999px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="badge"]:is([data-variant="default"], [data-variant="muted"], [data-variant="outline"]) {
+  background-color: #2D2D4E;
+  border: 1px solid #353653;
+  color: #C5C5D3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="badge"][data-variant="solid"] {
+  background-color: #487BF2;
+  border: 1px solid transparent;
+  color: #F2F2F3;
+}
+
+/* 3. Dialogs, Sheets, Popovers, Tooltips & Alerts */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="dialog-content"] {
+  background-color: #172343;
+  border: 1px solid #353653;
+  border-radius: 22px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="dialog-close-button"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="sheet-close"] {
+  border-radius: 9999px;
+  background-color: transparent;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="dialog-close-button"]:hover,
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="sheet-close"]:hover {
+  background-color: #17284E;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="sheet-content"] {
+  background-color: #172343;
+  border-color: #353653;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="sheet-content"][data-sheet-side="right"] {
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="sheet-content"][data-sheet-side="left"] {
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="popover-content"] {
+  background-color: #172343;
+  border: 1px solid #353653;
+  border-radius: 22px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="tooltip-content"] {
+  background-color: #2A2A42;
+  border: 1px solid #353653;
+  border-radius: 12px;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="alert"] {
+  background-color: #1D1D42;
+  border: 1px solid #353653;
+  border-radius: 20px;
+}
+
+/* 4. Tabs (src/components/ui/tabs.tsx) */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="tabs-list"] {
+  background-color: #0C1B3C;
+  border: 1px solid #232E50;
+  border-radius: 9999px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="tabs-trigger"] {
+  border-radius: 9999px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="tabs-trigger"][data-state="active"] {
+  background-color: #1D1D42;
+  border: 1px solid #353653;
+  color: #F2F2F3;
+}
+
+/* 5. Code Cards, Copy Buttons & Message Actions */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="code-card"] {
+  background-color: #0C1B3C;
+  border: 1px solid #232E50;
+  border-radius: 16px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="code-card"] button,
+html:root[data-hermes-theme="hermes-midnight"] .aui-button-icon,
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_user-bubble-actions"] button {
+  border-radius: 9999px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="code-card"] button:hover,
+html:root[data-hermes-theme="hermes-midnight"] .aui-button-icon:hover,
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_user-bubble-actions"] button:hover {
+  background-color: #17284E;
+}
+
+/* 6. Right-Side / Secondary Pane Tabs, Tree Rows & Terminal Controls */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab"] {
+  border-radius: 9999px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab"][aria-selected="true"] {
+  background-color: #1D1D42;
+  border: 1px solid #353653;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab-close"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab-scroll-left"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab-scroll-right"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="terminal-instance"] button {
+  border-radius: 9999px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab-close"]:hover,
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab-scroll-left"]:hover,
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab-scroll-right"]:hover,
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="terminal-instance"] button:hover {
+  background-color: #17284E;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="tree-row"],
+html:root[data-hermes-theme="hermes-midnight"] .group\\/review-row {
+  border-radius: 10px;
+}
+
+/* ── D · COMPOSER PILL LOCK (must stay last) ─────────────────────────────────────────────────
+   The generic [data-size][data-variant] button rules in section C would otherwise repaint the
+   model and effort pills. Re-assert: transparent at rest, #17284E on hover, always a circle. */
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-tools :is([data-tour="model-pill"], [data-testid="reasoning-pill"]),
+html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+  color: #F2F2F3 !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-tools :is([data-tour="model-pill"], [data-testid="reasoning-pill"]):is(:hover, [data-state="open"], [aria-expanded="true"]),
+html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button:is(:hover, [data-state="open"], [aria-expanded="true"]) {
+  background-color: #17284E !important;
+  border-color: transparent !important;
+  border-radius: 9999px !important;
+}
+
 `
 
 function installEffortScrub() {

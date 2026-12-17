@@ -163,7 +163,7 @@ html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-co
 /* User bubble. Keeps the app's own text size and line height (the FigCraft 17px is
    mobile dp, too large on desktop); only fill, ink and corner follow the design.
    The radius stays a pill for one-line prompts and a soft card for long ones. */
-:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_user-message-root"] .composer-human-message {
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_user-message-root"] .composer-human-message {
   background-color: #33334C;
   border-color: transparent;
   border-radius: 16px;
@@ -171,12 +171,18 @@ html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-co
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] :is([data-slot="aui_msg-actions"], [data-slot="aui_user-bubble-actions"]) button {
+/* The bubble is itself a button (click to edit); keep its ink and fill on hover and
+   show a soft rim instead of the generic action-button treatment. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_user-message-root"] .composer-human-message:hover {
+  border-color: #4F5371;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] :is([data-slot="aui_msg-actions"], [data-slot="aui_user-bubble-actions"]) button:not(.composer-human-message) {
   color: #898AA5;
   border-radius: 9999px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] :is([data-slot="aui_msg-actions"], [data-slot="aui_user-bubble-actions"]) button:hover {
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] :is([data-slot="aui_msg-actions"], [data-slot="aui_user-bubble-actions"]) button:not(.composer-human-message):hover {
   background-color: #172343;
   color: #F2F2F3;
 }

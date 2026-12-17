@@ -128,12 +128,15 @@ html:root[data-hermes-theme="hermes-midnight"] {
   font-size: 13px;
 }
 
+/* User bubble. Keeps the app's own text size and line height (the FigCraft 17px is
+   mobile dp, too large on desktop); only fill, ink and corner follow the design.
+   The radius stays a pill for one-line prompts and a soft card for long ones. */
 :root[data-hermes-theme="hermes-midnight"] [data-slot="aui_user-message-root"] .composer-human-message {
   background-color: #33334C;
-  border: 1px solid #353653;
-  border-radius: 23px;
+  border-color: transparent;
+  border-radius: 16px;
+  padding: calc(0.375rem - 1px) calc(0.875rem - 1px);
   color: #F2F2F3;
-  font-size: 17px;
 }
 
 :root[data-hermes-theme="hermes-midnight"] [data-slot="aui_msg-actions"] button {

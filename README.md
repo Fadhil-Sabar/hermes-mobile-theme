@@ -1,4 +1,4 @@
-# Hermes Midnight Theme
+# Hermes Mobile Theme
 
 A desktop/webapp theme plugin for Hermes Agent featuring deep navy surfaces (`#0C0C2C` / `#1D1D42` / `#172343`), Nunito Sans typography, and soft cobalt (`#487BF2`) accents.
 
@@ -8,9 +8,9 @@ A desktop/webapp theme plugin for Hermes Agent featuring deep navy surfaces (`#0
 bash scripts/install.sh
 ```
 
-This copies `plugin/hermes-midnight` into `${HERMES_HOME:-$HOME/.hermes}/desktop-plugins/hermes-midnight/`.
+This copies `plugin/hermes-mobile` into `${HERMES_HOME:-$HOME/.hermes}/desktop-plugins/hermes-mobile/`.
 
-Then in Hermes Desktop, open **Settings > Appearance > Hermes Midnight** (or run **Reload desktop plugins** from `Cmd/Ctrl+K` if the app is already open).
+Then in Hermes Desktop, open **Settings > Appearance > Hermes Mobile** (or run **Reload desktop plugins** from `Cmd/Ctrl+K` if the app is already open).
 
 ## Typography
 

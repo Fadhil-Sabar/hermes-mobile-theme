@@ -1,4 +1,4 @@
-# Hermes Midnight Design Tokens
+# Hermes Mobile Design Tokens
 
 ## Color Palette
 
@@ -22,7 +22,7 @@
 ## Component Shapes
 
 Shapes follow the desktop implementation (app sizing, not mobile dp) and the
-approved FigCraft Midnight frames (`07 Settings`, `08 Session filters`, `21 Model
+approved FigCraft Mobile frames (`07 Settings`, `08 Session filters`, `21 Model
 sheet`, `03 Menus`, `06 Conversation`).
 
 - **Composer pill**: `min-height: 48px`, `border-radius: 24px`, `#172343` (`[data-slot="composer-surface"]`)

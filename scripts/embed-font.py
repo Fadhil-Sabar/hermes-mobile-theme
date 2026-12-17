@@ -10,7 +10,7 @@ import re
 
 root = pathlib.Path(__file__).resolve().parent.parent
 font = root / "assets/fonts/NunitoSans-latin-var.woff2"
-plugin = root / "plugin/hermes-midnight/plugin.js"
+plugin = root / "plugin/hermes-mobile/plugin.js"
 
 data = base64.b64encode(font.read_bytes()).decode("ascii")
 src = plugin.read_text()

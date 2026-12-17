@@ -26,7 +26,7 @@ function installFont() {
   return face
 }
 
-const MIDNIGHT_COLORS = {
+const MOBILE_COLORS = {
   background: '#0C0C2C',
   foreground: '#F2F2F3',
   card: '#1D1D42',
@@ -55,10 +55,10 @@ const MIDNIGHT_COLORS = {
   userBubbleBorder: '#353653'
 }
 
-const MIDNIGHT_CSS = `
+const MOBILE_CSS = `
 /* html:root outranks the portal shell's :root[data-shell='portal'] font tokens
    (app/redesign/tokens/type.css), which otherwise pin Mona Sans, Oswald and mono. */
-html:root[data-hermes-theme="hermes-midnight"] {
+html:root[data-hermes-theme="hermes-mobile"] {
   --ui-bg-chrome: #0C0C2C;
   --ui-bg-elevated: #2A2A42;
   --portal-skin-window: #0C0C2C;
@@ -72,93 +72,93 @@ html:root[data-hermes-theme="hermes-midnight"] {
   --portal-shadow-popover: 0 0 28px rgba(72, 123, 242, 0.12);
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-slot="sidebar"] {
+:root[data-hermes-theme="hermes-mobile"] [data-slot="sidebar"] {
   background-color: #0C0C2C;
   border-color: #353653;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-sidebar="menu-item"] {
+:root[data-hermes-theme="hermes-mobile"] [data-sidebar="menu-item"] {
   color: #C5C5D3;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-sidebar="menu-button"] {
+:root[data-hermes-theme="hermes-mobile"] [data-sidebar="menu-button"] {
   border-radius: 16px;
   color: #C5C5D3;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-sidebar="menu-button"]:hover {
+:root[data-hermes-theme="hermes-mobile"] [data-sidebar="menu-button"]:hover {
   background-color: #1D1D42;
   color: #F2F2F3;
 }
 
-:root[data-hermes-theme="hermes-midnight"] .portal-session-row {
+:root[data-hermes-theme="hermes-mobile"] .portal-session-row {
   border-radius: 9999px;
   color: #C5C5D3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-session-row[aria-current="page"] {
+html:root[data-hermes-theme="hermes-mobile"] .portal-session-row[aria-current="page"] {
   background-color: #1D1D42;
   color: #F2F2F3;
   box-shadow: 0 0 0 1px #353653;
   border-radius: 9999px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar .portal-sidebar-search-toggle {
+html:root[data-hermes-theme="hermes-mobile"] .portal-sidebar .portal-sidebar-search-toggle {
   border-radius: 9999px !important;
   background-color: #172343;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar .portal-sidebar-search-toggle:hover {
+html:root[data-hermes-theme="hermes-mobile"] .portal-sidebar .portal-sidebar-search-toggle:hover {
   background-color: #1D1D42;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar .portal-new-session {
+html:root[data-hermes-theme="hermes-mobile"] .portal-sidebar .portal-new-session {
   border-radius: 9999px;
   background-color: #172343;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar .portal-new-session > button:hover {
+html:root[data-hermes-theme="hermes-mobile"] .portal-sidebar .portal-new-session > button:hover {
   background-color: #1D1D42;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-zone-tabstrip] [role="tab"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-zone-tabstrip] [role="tab"] {
   border-radius: 9999px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-zone-tabstrip] [role="tab"][data-active="true"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-zone-tabstrip] [role="tab"][data-active="true"] {
   background-color: #1D1D42;
   border: 1px solid #353653;
   border-radius: 9999px;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-simple-panel-toggle {
+html:root[data-hermes-theme="hermes-mobile"] .portal-simple-panel-toggle {
   border-radius: 9999px !important;
   background-color: #172343;
   border-color: #353653;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-simple-panel-toggle:hover {
+html:root[data-hermes-theme="hermes-mobile"] .portal-simple-panel-toggle:hover {
   background-color: #1D1D42;
   color: #F2F2F3;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-slot="composer-dock"] {
+:root[data-hermes-theme="hermes-mobile"] [data-slot="composer-dock"] {
   background-color: transparent;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-slot="composer-root"] {
+:root[data-hermes-theme="hermes-mobile"] [data-slot="composer-root"] {
   border-radius: 28px !important;
 }
 
 /* Composer surface: flat, solid matte deep-navy (mobile reference #0C1B3C), a crisp
    subtle 1px rim (#232E50) and zero shadow at rest. No gradient, no glass, no rim
    light — the mobile field is a flat fill, so the desktop composer must read the same. */
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"].dark [data-portal-composer] [data-slot="composer-surface"],
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] [data-slot="composer-surface"] {
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"].dark [data-portal-composer] [data-slot="composer-surface"],
+html:root[data-hermes-theme="hermes-mobile"] [data-portal-composer] [data-slot="composer-surface"] {
   --composer-fill: #0C1B3C !important;
   background: #0C1B3C !important;
   background-image: none !important;
@@ -171,33 +171,33 @@ html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] [data-slot
   transition: border-color 140ms ease;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="composer-surface"] > [class*="bg-(--composer-fill)"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="composer-surface"] > [class*="bg-(--composer-fill)"] {
   background-color: transparent !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"].dark [data-portal-composer] [data-slot="composer-surface"]:focus-within,
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] [data-slot="composer-surface"]:focus-within {
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"].dark [data-portal-composer] [data-slot="composer-surface"]:focus-within,
+html:root[data-hermes-theme="hermes-mobile"] [data-portal-composer] [data-slot="composer-surface"]:focus-within {
   background: #0C1B3C !important;
   background-image: none !important;
   border-color: rgba(72, 123, 242, 0.55) !important;
   box-shadow: none !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-edge {
+html:root[data-hermes-theme="hermes-mobile"] [data-portal-composer] .portal-composer-edge {
   display: none !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-portal-composer] [data-slot="composer-rich-input"]:is(:empty, [data-empty])::before {
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] [data-portal-composer] [data-slot="composer-rich-input"]:is(:empty, [data-empty])::before {
   color: #6E7B9B !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-portal-composer] :is(.portal-composer-placeholder, .portal-composer-placeholder-word) {
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] [data-portal-composer] :is(.portal-composer-placeholder, .portal-composer-placeholder-word) {
   color: #6E7B9B !important;
 }
 
 /* Transient status line directly above the composer ("Plotting...", 0:31): flat #101E45
    with a 1px #272F51 rim, full pill radius, no glass or highlight. */
-html:root[data-hermes-theme="hermes-midnight"] :is([data-portal-composer], [data-slot="composer-dock"]) [data-slot="composer-above"] > * {
+html:root[data-hermes-theme="hermes-mobile"] :is([data-portal-composer], [data-slot="composer-dock"]) [data-slot="composer-above"] > * {
   border-radius: 9999px !important;
   background-color: #101E45 !important;
   background-image: none !important;
@@ -210,7 +210,7 @@ html:root[data-hermes-theme="hermes-midnight"] :is([data-portal-composer], [data
 /* "n tasks running" drawer: the wrapper stays bare; the card inside carries the surface.
    On mobile this reads as another rounded pill like the input, so drop the squared
    drawer-tab look (top-only radius against the composer) and float it clear. */
-html:root[data-hermes-theme="hermes-midnight"] .status-drawer-content > [data-slot="composer-status-stack"] {
+html:root[data-hermes-theme="hermes-mobile"] .status-drawer-content > [data-slot="composer-status-stack"] {
   background-color: transparent !important;
   background-image: none !important;
   border: 0 !important;
@@ -219,7 +219,7 @@ html:root[data-hermes-theme="hermes-midnight"] .status-drawer-content > [data-sl
   -webkit-backdrop-filter: none !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .status-drawer-content [data-slot="composer-status-stack"] > :is(div[class*="rounded-t-2xl"], div[class*="bg-(--composer-fill)"]) {
+html:root[data-hermes-theme="hermes-mobile"] .status-drawer-content [data-slot="composer-status-stack"] > :is(div[class*="rounded-t-2xl"], div[class*="bg-(--composer-fill)"]) {
   background-color: #0C1B3C !important;
   background-image: none !important;
   border: 1px solid #232E50 !important;
@@ -233,17 +233,17 @@ html:root[data-hermes-theme="hermes-midnight"] .status-drawer-content [data-slot
 
 /* A second row or an expanded section turns the capsule into a soft card: a full
    pill radius would bite into the rows. */
-html:root[data-hermes-theme="hermes-midnight"] .status-drawer-content [data-slot="composer-status-stack"] > :is(div[class*="rounded-t-2xl"], div[class*="bg-(--composer-fill)"]):is(:has(.status-section-body), :has([data-slot="status-stack-section"] + [data-slot="status-stack-section"])) {
+html:root[data-hermes-theme="hermes-mobile"] .status-drawer-content [data-slot="composer-status-stack"] > :is(div[class*="rounded-t-2xl"], div[class*="bg-(--composer-fill)"]):is(:has(.status-section-body), :has([data-slot="status-stack-section"] + [data-slot="status-stack-section"])) {
   border-radius: 22px !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .status-drawer-content [data-slot="composer-status-stack"] :is(.status-section-trigger, .status-row-content, .status-row) {
+html:root[data-hermes-theme="hermes-mobile"] .status-drawer-content [data-slot="composer-status-stack"] :is(.status-section-trigger, .status-row-content, .status-row) {
   color: #D5D9EA !important;
 }
 
 /* Toasts (components/notifications.tsx): the flat deep-navy capsule language of the
    composer instead of the elevated grey-purple card. Tone accents stay with the app. */
-html:root[data-hermes-theme="hermes-midnight"] :is(.hermes-toast-surface, .hermes-toast-controls) {
+html:root[data-hermes-theme="hermes-mobile"] :is(.hermes-toast-surface, .hermes-toast-controls) {
   background-color: #0C1B3C !important;
   background-image: none !important;
   border: 1px solid #232E50 !important;
@@ -256,24 +256,24 @@ html:root[data-hermes-theme="hermes-midnight"] :is(.hermes-toast-surface, .herme
 
 /* Add / mic / more / queue sit directly on the flat composer fill at rest, like the
    mobile "+"; only hover lifts them onto a slightly lighter disc. */
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is(.portal-composer-attach, .portal-composer-mic, .portal-composer-more, .portal-composer-queue),
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is(.portal-dictation-strip, .portal-voice-strip) button:not(.portal-composer-send):not(.portal-voice-end) {
+html:root[data-hermes-theme="hermes-mobile"] [data-portal-composer] :is(.portal-composer-attach, .portal-composer-mic, .portal-composer-more, .portal-composer-queue),
+html:root[data-hermes-theme="hermes-mobile"] [data-portal-composer] :is(.portal-dictation-strip, .portal-voice-strip) button:not(.portal-composer-send):not(.portal-voice-end) {
   border-radius: 9999px !important;
   background-color: transparent !important;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is(.portal-composer-attach, .portal-composer-mic, .portal-composer-more, .portal-composer-queue):hover,
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is(.portal-dictation-strip, .portal-voice-strip) button:not(.portal-composer-send):not(.portal-voice-end):hover {
+html:root[data-hermes-theme="hermes-mobile"] [data-portal-composer] :is(.portal-composer-attach, .portal-composer-mic, .portal-composer-more, .portal-composer-queue):hover,
+html:root[data-hermes-theme="hermes-mobile"] [data-portal-composer] :is(.portal-dictation-strip, .portal-voice-strip) button:not(.portal-composer-send):not(.portal-voice-end):hover {
   background-color: #17284E !important;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is(.portal-composer-send, .portal-composer-talk) {
+html:root[data-hermes-theme="hermes-mobile"] [data-portal-composer] :is(.portal-composer-send, .portal-composer-talk) {
   border-radius: 9999px !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-stop {
+html:root[data-hermes-theme="hermes-mobile"] [data-portal-composer] .portal-composer-stop {
   border-radius: 9999px !important;
   background-color: #503549;
   color: #EF4549;
@@ -282,7 +282,7 @@ html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-co
 /* Model and effort read as plain labels on the composer fill, exactly like the mic
    button beside them: no chip box, no border at rest. The subtle pill appears only
    on hover or while the menu is open. */
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-tools :is([data-tour="model-pill"], [data-testid="reasoning-pill"]) {
+html:root[data-hermes-theme="hermes-mobile"] [data-portal-composer] .portal-composer-tools :is([data-tour="model-pill"], [data-testid="reasoning-pill"]) {
   background-color: transparent !important;
   border: 1px solid transparent !important;
   border-radius: 9999px !important;
@@ -291,21 +291,21 @@ html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-co
   font-weight: 600;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-tools :is([data-tour="model-pill"], [data-testid="reasoning-pill"]):is(:hover, [data-state="open"], [aria-expanded="true"]) {
+html:root[data-hermes-theme="hermes-mobile"] [data-portal-composer] .portal-composer-tools :is([data-tour="model-pill"], [data-testid="reasoning-pill"]):is(:hover, [data-state="open"], [aria-expanded="true"]) {
   background-color: #17284E !important;
   border-color: transparent !important;
   border-radius: 9999px !important;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-approvals-off {
+html:root[data-hermes-theme="hermes-mobile"] [data-portal-composer] .portal-approvals-off {
   border-radius: 9999px !important;
 }
 
 /* User bubble. Keeps the app's own text size and line height (the FigCraft 17px is
    mobile dp, too large on desktop); only fill, ink and corner follow the design.
    The radius stays a pill for one-line prompts and a soft card for long ones. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_user-message-root"] .composer-human-message {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="aui_user-message-root"] .composer-human-message {
   background-color: #33334C;
   border-color: transparent;
   border-radius: 16px;
@@ -315,26 +315,26 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_user-message-root
 
 /* The bubble is itself a button (click to edit); keep its ink and fill on hover and
    show a soft rim instead of the generic action-button treatment. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_user-message-root"] .composer-human-message:hover {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="aui_user-message-root"] .composer-human-message:hover {
   border-color: #4F5371;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] :is([data-slot="aui_msg-actions"], [data-slot="aui_user-bubble-actions"]) button:not(.composer-human-message) {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="aui_thread-content"] :is([data-slot="aui_msg-actions"], [data-slot="aui_user-bubble-actions"]) button:not(.composer-human-message) {
   color: #898AA5;
   border-radius: 9999px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] :is([data-slot="aui_msg-actions"], [data-slot="aui_user-bubble-actions"]) button:not(.composer-human-message):hover {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="aui_thread-content"] :is([data-slot="aui_msg-actions"], [data-slot="aui_user-bubble-actions"]) button:not(.composer-human-message):hover {
   background-color: #172343;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-content"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-sub-content"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="select-content"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="popover-content"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="context-menu-content"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="dialog-content"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="dropdown-menu-content"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="dropdown-menu-sub-content"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="select-content"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="popover-content"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="context-menu-content"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="dialog-content"] {
   background-color: #172343 !important;
   border: 1px solid #353653 !important;
   border-radius: 22px !important;
@@ -342,7 +342,7 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="dialog-content"] {
   box-shadow: 0 0 28px rgba(72, 123, 242, 0.12) !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-content"] [data-slot="badge"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="dropdown-menu-content"] [data-slot="badge"] {
   border-radius: 9999px !important;
   background-color: #2D2D4E !important;
   border: 1px solid #353653 !important;
@@ -350,7 +350,7 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-content
 }
 
 /* Same treatment for the model wrapper's own button (opens the model menu). */
-html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button {
+html:root[data-hermes-theme="hermes-mobile"] .portal-composer-model button {
   background-color: transparent !important;
   border: 1px solid transparent !important;
   border-radius: 9999px !important;
@@ -359,37 +359,37 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button {
   font-weight: 600 !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button:is(:hover, [data-state="open"], [aria-expanded="true"]) {
+html:root[data-hermes-theme="hermes-mobile"] .portal-composer-model button:is(:hover, [data-state="open"], [aria-expanded="true"]) {
   background-color: #17284E !important;
   border-color: transparent !important;
   border-radius: 9999px !important;
   color: #F2F2F3 !important;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-slot="tooltip-content"] {
+:root[data-hermes-theme="hermes-mobile"] [data-slot="tooltip-content"] {
   background-color: #2A2A42;
   border: 1px solid #353653;
   border-radius: 12px;
   color: #F2F2F3;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-slot="settings-row"] {
+:root[data-hermes-theme="hermes-mobile"] [data-slot="settings-row"] {
   border-bottom: 1px solid #353653;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-slot="switch"][data-state="checked"] {
+:root[data-hermes-theme="hermes-mobile"] [data-slot="switch"][data-state="checked"] {
   background-color: #487BF2;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-slot="switch"][data-state="unchecked"] {
+:root[data-hermes-theme="hermes-mobile"] [data-slot="switch"][data-state="unchecked"] {
   background-color: #42435D;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-slot="switch-thumb"] {
+:root[data-hermes-theme="hermes-mobile"] [data-slot="switch-thumb"] {
   background-color: #F2F2F3;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-slot="statusbar"] {
+:root[data-hermes-theme="hermes-mobile"] [data-slot="statusbar"] {
   background-color: #0C0C2C;
   border-top: 1px solid #353653;
   color: #898AA5;
@@ -398,17 +398,17 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button:is(
 /* ── Left icon rail ────────────────────────────────────────────────────────
    Rows: app/chat/sidebar/simplified-global-nav.tsx:188 (.portal-nav-row) and
    app/redesign/portal-shell.css:449-493 (rest / hover / selected). */
-html:root[data-hermes-theme="hermes-midnight"] .portal-nav-row {
+html:root[data-hermes-theme="hermes-mobile"] .portal-nav-row {
   border-radius: 9999px;
   color: #C5C5D3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-nav-row:hover {
+html:root[data-hermes-theme="hermes-mobile"] .portal-nav-row:hover {
   background-color: #172343;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   .portal-nav-row:is(
     [aria-current="page"],
     [aria-expanded="true"][data-slot="global-nav-settings"],
@@ -420,7 +420,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   .portal-nav-row:is(
     [aria-current="page"],
     [aria-expanded="true"][data-slot="global-nav-settings"],
@@ -430,11 +430,11 @@ html:root[data-hermes-theme="hermes-midnight"]
   color: #487BF2;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-nav-search-btn {
+html:root[data-hermes-theme="hermes-mobile"] .portal-nav-search-btn {
   border-radius: 9999px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-nav-search-btn:hover {
+html:root[data-hermes-theme="hermes-mobile"] .portal-nav-search-btn:hover {
   background-color: #172343;
   color: #F2F2F3;
 }
@@ -443,7 +443,7 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-nav-search-btn:hover {
    Code card: CodeCard in components/chat/code-card.tsx:12-22 renders
    [data-slot="code-card"]; redesign.css:882-886 sets the resting fill. There
    is no code header in this implementation. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] [data-slot="code-card"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="aui_thread-content"] [data-slot="code-card"] {
   --expandable-fade-from: #111535;
   background-color: #111535;
   border: 1px solid #353653;
@@ -451,7 +451,7 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] 
 }
 
 /* Inline code: markdown-text.tsx:746 and redesign.css:872-879. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] :where(.aui-md :not(pre) > code, [data-slot="aui_user-inline-code"]) {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="aui_thread-content"] :where(.aui-md :not(pre) > code, [data-slot="aui_user-inline-code"]) {
   border-radius: 6px;
   background-color: #2D2D4E;
   color: #F2F2F3;
@@ -459,14 +459,14 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] 
 
 /* Tool cards: tool/fallback.tsx:741-746 (row, data-tool-open) and :1424-1430
    (summarized group); redesign.css:928-940 and :1458-1465. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] [data-slot="tool-block"][data-tool-group][data-tool-summarized] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="aui_thread-content"] [data-slot="tool-block"][data-tool-group][data-tool-summarized] {
   overflow: hidden;
   border: 1px solid #353653;
   border-radius: 16px;
   background-color: #1D1D42;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="aui_thread-content"]
   :is([data-tool-group]:not([data-tool-summarized]), [data-tool-group][data-tool-summarized][data-tool-count="1"])
   [data-tool-row][data-tool-open] {
@@ -477,7 +477,7 @@ html:root[data-hermes-theme="hermes-midnight"]
 
 /* Thinking / reasoning: message-parts.tsx:353-359 (disclosure) and :385-393
    (body). Card padding keeps the row off the 1px rim. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] [data-slot="aui_thinking-disclosure"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="aui_thread-content"] [data-slot="aui_thinking-disclosure"] {
   padding: 0.5rem 0.75rem;
   border: 1px solid #353653;
   border-radius: 16px;
@@ -486,27 +486,27 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] 
 
 /* Markdown tables and quotes: markdown-table.tsx:157-160, markdown-text.tsx:762-778,
    redesign.css:859-902. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] .aui-md .aui-md-table {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="aui_thread-content"] .aui-md .aui-md-table {
   border-color: #353653;
   border-radius: 16px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] .aui-md table :is(th, td) {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="aui_thread-content"] .aui-md table :is(th, td) {
   border-color: #353653;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] .aui-md thead {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="aui_thread-content"] .aui-md thead {
   background-color: #1D1D42;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] .aui-md blockquote {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="aui_thread-content"] .aui-md blockquote {
   border-inline-start-color: #487BF2;
 }
 
 /* ── Menus, popovers, context menus ──────────────────────────────────────
    Item slots: dropdown-menu.tsx:574/600/632/773, context-menu.tsx:74/94,
    select.tsx:122, command.tsx:170. Hover and keyboard highlight both paint. */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-slot="dropdown-menu-content"],
     [data-slot="dropdown-menu-sub-content"],
@@ -528,7 +528,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   color: #C5C5D3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-slot="dropdown-menu-content"],
     [data-slot="dropdown-menu-sub-content"],
@@ -550,7 +550,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-slot="dropdown-menu-content"],
     [data-slot="dropdown-menu-sub-content"],
@@ -569,29 +569,29 @@ html:root[data-hermes-theme="hermes-midnight"]
    subview tabs: app/settings/settings-subview-tabs.tsx:68-86. Page-header
    segmented tabs: app/redesign/page-header.tsx:462-490. The pane tab strip
    ([data-zone-tabstrip]) is excluded and keeps its pill rules above. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="segmented-control"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="segmented-control"] {
   border-radius: 9999px;
   background-color: #2D2D4E;
   box-shadow: inset 0 0 0 1px #353653;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="segmented-control"] > button {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="segmented-control"] > button {
   border-radius: 9999px;
   color: #C5C5D3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="segmented-control"] > button:hover:not([aria-pressed="true"]) {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="segmented-control"] > button:hover:not([aria-pressed="true"]) {
   background-color: #4F5371;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="segmented-control"] > button[aria-pressed="true"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="segmented-control"] > button[aria-pressed="true"] {
   background-color: #4F5371;
   color: #F2F2F3;
   box-shadow: none;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-settings-tabs {
+html:root[data-hermes-theme="hermes-mobile"] .portal-settings-tabs {
   gap: 2px;
   padding: 3px;
   border-bottom: 0;
@@ -600,34 +600,34 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-settings-tabs {
   box-shadow: inset 0 0 0 1px #353653;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-settings-tab {
+html:root[data-hermes-theme="hermes-mobile"] .portal-settings-tab {
   border-bottom: 0;
   border-radius: 9999px;
   color: #C5C5D3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-settings-tab:hover {
+html:root[data-hermes-theme="hermes-mobile"] .portal-settings-tab:hover {
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-settings-tab[aria-selected="true"] {
+html:root[data-hermes-theme="hermes-mobile"] .portal-settings-tab[aria-selected="true"] {
   background-color: #4F5371;
   border-bottom-color: transparent;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-page-tabs[data-variant="segmented"] .portal-page-tabs-list {
+html:root[data-hermes-theme="hermes-mobile"] .portal-page-tabs[data-variant="segmented"] .portal-page-tabs-list {
   border-radius: 9999px;
   background-color: #2D2D4E;
   box-shadow: inset 0 0 0 1px #353653;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-page-tabs[data-variant="segmented"] .portal-page-tabs-list > [role="tab"] {
+html:root[data-hermes-theme="hermes-mobile"] .portal-page-tabs[data-variant="segmented"] .portal-page-tabs-list > [role="tab"] {
   border-radius: 9999px;
   color: #C5C5D3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-page-tabs[data-variant="segmented"] .portal-page-tabs-list > [role="tab"][aria-selected="true"] {
+html:root[data-hermes-theme="hermes-mobile"] .portal-page-tabs[data-variant="segmented"] .portal-page-tabs-list > [role="tab"][aria-selected="true"] {
   background-color: #4F5371;
   color: #F2F2F3;
 }
@@ -637,10 +637,10 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-page-tabs[data-variant="s
    .global-settings-card / .global-settings-disclosure
    (app/settings/global-overviews.css:16-60, 951). Shape from FigCraft 07
    Settings / 17 Look & Feel: #1D1D42 fill, 22px corners. */
-html:root[data-hermes-theme="hermes-midnight"] .portal-card,
-html:root[data-hermes-theme="hermes-midnight"] .global-settings-card,
-html:root[data-hermes-theme="hermes-midnight"] .global-settings-disclosure,
-html:root[data-hermes-theme="hermes-midnight"] .global-settings-disclosure-body {
+html:root[data-hermes-theme="hermes-mobile"] .portal-card,
+html:root[data-hermes-theme="hermes-mobile"] .global-settings-card,
+html:root[data-hermes-theme="hermes-mobile"] .global-settings-disclosure,
+html:root[data-hermes-theme="hermes-mobile"] .global-settings-disclosure-body {
   border-radius: 22px;
   background-color: #1D1D42;
 }
@@ -649,19 +649,19 @@ html:root[data-hermes-theme="hermes-midnight"] .global-settings-disclosure-body 
    Dialog variant: components/model-picker.tsx:237-292 (Dialog -> Command ->
    CommandInput/CommandList/DialogFooter). Scoped with :has([data-slot="command"])
    so only the command-style dialog gets the picker chrome. */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="dialog-content"]:has([data-slot="command"])
   [data-slot="command"] {
   background-color: #172343;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="dialog-content"]:has([data-slot="command"])
   [data-slot="dialog-header"] {
   border-bottom-color: #353653;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="dialog-content"]:has([data-slot="command"])
   [data-slot="command-input-wrapper"] {
   height: 2.75rem;
@@ -672,38 +672,38 @@ html:root[data-hermes-theme="hermes-midnight"]
   background-color: #0C0C2C;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="dialog-content"]:has([data-slot="command"])
   [data-slot="command-input"] {
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="dialog-content"]:has([data-slot="command"])
   [data-slot="command-input"]::placeholder {
   color: #898AA5;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="dialog-content"]:has([data-slot="command"])
   [data-slot="command-item"][data-selected="true"] {
   box-shadow: inset 0 0 0 1px #487BF2;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="dialog-content"]:has([data-slot="command"])
   [data-slot="command-group"] [cmdk-group-heading] {
   background-color: transparent;
   color: #898AA5;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="dialog-content"]:has([data-slot="command"])
   [data-slot="command-separator"] {
   background-color: #353653;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="dialog-content"]:has([data-slot="command"])
   [data-slot="dialog-footer"] {
   border-top: 1px solid #353653;
@@ -713,89 +713,89 @@ html:root[data-hermes-theme="hermes-midnight"]
 /* Filter row and menus: app/shell/model-picker/filter-controls.tsx:272-345
    (.mp-bar, .mp-search, .mp-control, .mp-menu) and
    app/shell/model-picker/model-picker-filters.css:29-300. */
-html:root[data-hermes-theme="hermes-midnight"] .mp-search {
+html:root[data-hermes-theme="hermes-mobile"] .mp-search {
   border: 1px solid #353653;
   border-radius: 9999px;
   background-color: #0C0C2C;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-search:has(:focus-visible) {
+html:root[data-hermes-theme="hermes-mobile"] .mp-search:has(:focus-visible) {
   border-color: #487BF2;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-search-icon {
+html:root[data-hermes-theme="hermes-mobile"] .mp-search-icon {
   color: #898AA5;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-search-input {
+html:root[data-hermes-theme="hermes-mobile"] .mp-search-input {
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-search-input::placeholder {
+html:root[data-hermes-theme="hermes-mobile"] .mp-search-input::placeholder {
   color: #898AA5;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-control {
+html:root[data-hermes-theme="hermes-mobile"] .mp-control {
   border: 1px solid #353653;
   border-radius: 9999px;
   background-color: #2D2D4E;
   color: #C5C5D3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-control:hover {
+html:root[data-hermes-theme="hermes-mobile"] .mp-control:hover {
   background-color: #4F5371;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-control[aria-expanded="true"],
-html:root[data-hermes-theme="hermes-midnight"] .mp-control[data-applied="true"] {
+html:root[data-hermes-theme="hermes-mobile"] .mp-control[aria-expanded="true"],
+html:root[data-hermes-theme="hermes-mobile"] .mp-control[data-applied="true"] {
   background-color: #4F5371;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-menu,
-html:root[data-hermes-theme="hermes-midnight"] .mp-help-panel {
+html:root[data-hermes-theme="hermes-mobile"] .mp-menu,
+html:root[data-hermes-theme="hermes-mobile"] .mp-help-panel {
   border: 1px solid #353653;
   border-radius: 22px;
   background-color: #172343;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-section-label {
+html:root[data-hermes-theme="hermes-mobile"] .mp-section-label {
   color: #898AA5;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-option {
+html:root[data-hermes-theme="hermes-mobile"] .mp-option {
   border-radius: 12px;
   color: #C5C5D3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-option:hover {
+html:root[data-hermes-theme="hermes-mobile"] .mp-option:hover {
   background-color: #1D1D42;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-option:is([data-selected="true"], [aria-checked="true"]) {
+html:root[data-hermes-theme="hermes-mobile"] .mp-option:is([data-selected="true"], [aria-checked="true"]) {
   background-color: #1D1D42;
   box-shadow: inset 0 0 0 1px #487BF2;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-option-check-icon {
+html:root[data-hermes-theme="hermes-mobile"] .mp-option-check-icon {
   color: #487BF2;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-checkbox {
+html:root[data-hermes-theme="hermes-mobile"] .mp-checkbox {
   border-radius: 4px;
   border-color: #4F5371;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-checkbox[data-checked="true"] {
+html:root[data-hermes-theme="hermes-mobile"] .mp-checkbox[data-checked="true"] {
   border-color: #487BF2;
   background-color: #487BF2;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-favorite-star[data-favorite="true"] {
+html:root[data-hermes-theme="hermes-mobile"] .mp-favorite-star[data-favorite="true"] {
   color: #487BF2;
 }
 
@@ -803,25 +803,25 @@ html:root[data-hermes-theme="hermes-midnight"] .mp-favorite-star[data-favorite="
    Rows are DropdownMenuSubTrigger (data-slot="dropdown-menu-sub-trigger")
    inside [data-slot="model-catalog-menu"]; keyboard highlight is
    data-kb-active, the current model carries a direct .codicon-check child. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="model-catalog-menu"] [data-slot="dropdown-menu-sub-trigger"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="model-catalog-menu"] [data-slot="dropdown-menu-sub-trigger"] {
   border-radius: 12px;
   color: #C5C5D3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="model-catalog-menu"]
   [data-slot="dropdown-menu-sub-trigger"]:is(:hover, :focus, [data-state="open"], [data-kb-active]) {
   background-color: #1D1D42;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="model-catalog-menu"]
   [data-slot="dropdown-menu-sub-trigger"][data-kb-active] {
   box-shadow: inset 0 0 0 1px #487BF2;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="model-catalog-menu"]
   [data-slot="dropdown-menu-sub-trigger"]:has(> .codicon-check) {
   background-color: #1D1D42;
@@ -834,16 +834,16 @@ html:root[data-hermes-theme="hermes-midnight"]
    DropdownMenuRadioItems (Minimal .. Ultra) inside the composer popover.
    Turn it into a horizontal stepped track: recessed pill, halftone active
    fill up to the checked stop, glass thumb, and compact labels beneath. */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="dropdown-menu-content"][data-model-picker-surface="true"]:has([data-slot="dropdown-menu-radio-group"]),
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="dropdown-menu-sub-content"][data-model-picker-surface="true"]:has([data-slot="dropdown-menu-radio-group"]) {
   width: max-content;
   min-width: 340px;
   max-width: 440px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"] {
   --hm-track-top: 8px;
@@ -861,7 +861,7 @@ html:root[data-hermes-theme="hermes-midnight"]
 }
 
 /* Recessed pill track behind the dots row. */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"]::before {
   content: "";
@@ -882,43 +882,43 @@ html:root[data-hermes-theme="hermes-midnight"]
 }
 
 /* Halftone active fill: width stops at the checked column's center. */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"]:has(> [data-slot="dropdown-menu-radio-item"]:nth-child(1)[data-state="checked"]) {
   --hm-step: 0.5;
 }
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"]:has(> [data-slot="dropdown-menu-radio-item"]:nth-child(2)[data-state="checked"]) {
   --hm-step: 1.5;
 }
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"]:has(> [data-slot="dropdown-menu-radio-item"]:nth-child(3)[data-state="checked"]) {
   --hm-step: 2.5;
 }
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"]:has(> [data-slot="dropdown-menu-radio-item"]:nth-child(4)[data-state="checked"]) {
   --hm-step: 3.5;
 }
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"]:has(> [data-slot="dropdown-menu-radio-item"]:nth-child(5)[data-state="checked"]) {
   --hm-step: 4.5;
 }
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"]:has(> [data-slot="dropdown-menu-radio-item"]:nth-child(6)[data-state="checked"]) {
   --hm-step: 5.5;
 }
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"]:has(> [data-slot="dropdown-menu-radio-item"]:nth-child(7)[data-state="checked"]) {
   --hm-step: 6.5;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"] > canvas[data-hm-effort-canvas="true"] {
   position: absolute;
@@ -931,7 +931,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   pointer-events: none;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"]:not(:has(> canvas[data-hm-effort-canvas]))::after {
   content: "";
@@ -956,7 +956,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   transition: width 150ms cubic-bezier(0.22, 0.8, 0.36, 1);
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"] {
   position: relative;
@@ -981,17 +981,17 @@ html:root[data-hermes-theme="hermes-midnight"]
 }
 
 /* Hide the default Radix checkmark indicator (only rendered on the checked item). */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"] > span[data-state="checked"],
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"] > span:has(.codicon-check) {
   display: none !important;
 }
 
 /* Discrete step dot centered in the 36px track zone. */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"]::before {
   content: "";
@@ -1009,7 +1009,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   transition: background-color 120ms ease, box-shadow 120ms ease;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"]:is(
     [data-state="checked"],
@@ -1019,7 +1019,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   box-shadow: 0 0 0 1px rgba(12, 17, 38, 0.35), 0 0 5px rgba(200, 220, 255, 0.35);
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"][data-state="checked"]::before {
   background-color: #E6ECFF;
@@ -1027,7 +1027,7 @@ html:root[data-hermes-theme="hermes-midnight"]
 }
 
 /* Frosted glass thumb over the active dot. */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"][data-state="checked"]::after {
   content: "";
@@ -1055,14 +1055,14 @@ html:root[data-hermes-theme="hermes-midnight"]
   pointer-events: none;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"]:is(:hover, :focus, [data-highlighted]) {
   background: transparent !important;
   color: #C5C5D3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-model-picker-surface="true"]
   [data-slot="dropdown-menu-radio-group"] > [data-slot="dropdown-menu-radio-item"][data-state="checked"] {
   background: transparent !important;
@@ -1071,7 +1071,7 @@ html:root[data-hermes-theme="hermes-midnight"]
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:root[data-hermes-theme="hermes-midnight"]
+  html:root[data-hermes-theme="hermes-mobile"]
     [data-model-picker-surface="true"]
     [data-slot="dropdown-menu-radio-group"]:not(:has(> canvas[data-hm-effort-canvas]))::after {
     transition: none;
@@ -1080,30 +1080,30 @@ html:root[data-hermes-theme="hermes-midnight"]
 
 /* ── Scrollbars and selection ─────────────────────────────────────────────
    Base scrollbars: styles.css:1673-1701. Selection: styles.css:859-862. */
-html:root[data-hermes-theme="hermes-midnight"] *::-webkit-scrollbar-track,
-html:root[data-hermes-theme="hermes-midnight"] *::-webkit-scrollbar-corner {
+html:root[data-hermes-theme="hermes-mobile"] *::-webkit-scrollbar-track,
+html:root[data-hermes-theme="hermes-mobile"] *::-webkit-scrollbar-corner {
   background: transparent;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] *::-webkit-scrollbar-thumb {
+html:root[data-hermes-theme="hermes-mobile"] *::-webkit-scrollbar-thumb {
   border-radius: 9999px;
   background-color: #353653;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] *:hover::-webkit-scrollbar-thumb,
-html:root[data-hermes-theme="hermes-midnight"] *::-webkit-scrollbar-thumb:hover {
+html:root[data-hermes-theme="hermes-mobile"] *:hover::-webkit-scrollbar-thumb,
+html:root[data-hermes-theme="hermes-mobile"] *::-webkit-scrollbar-thumb:hover {
   background-color: #4F5371;
 }
 
 @supports not selector(::-webkit-scrollbar) {
-  html:root[data-hermes-theme="hermes-midnight"] {
+  html:root[data-hermes-theme="hermes-mobile"] {
     scrollbar-color: #353653 transparent;
     scrollbar-width: thin;
   }
 }
 
-html:root[data-hermes-theme="hermes-midnight"]::selection,
-html:root[data-hermes-theme="hermes-midnight"] ::selection {
+html:root[data-hermes-theme="hermes-mobile"]::selection,
+html:root[data-hermes-theme="hermes-mobile"] ::selection {
   background-color: rgba(72, 123, 242, 0.35);
   color: #F2F2F3;
 }
@@ -1116,7 +1116,7 @@ html:root[data-hermes-theme="hermes-midnight"] ::selection {
 
 /* ── A · NAV RAIL / TOPBAR / SIDEBAR SHAPES ────────────────────────────────────────────────── */
 /* ══════════════════════════════════════════════════════════════════════════════════════════════
-   HERMES MIDNIGHT — nav rail / sidebar / topbar & pane-header shape patch
+   HERMES MOBILE — nav rail / sidebar / topbar & pane-header shape patch
    Source of truth audited: /usr/local/lib/hermes-agent/apps/desktop/src
 
    Why !important everywhere: the portal shell states its shape with deep compound selectors
@@ -1144,7 +1144,7 @@ html:root[data-hermes-theme="hermes-midnight"] ::selection {
    (portal-sidebar.css:912-930) and the machine card fill (portal-sidebar.css:1512-1525).
    A 40px row with 9999px radius = a 20px end radius, exactly the card radius, so the machine
    header hover still fills its card flush. */
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] {
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] {
   /* rows: single-line → pill */
   --portal-sidebar-row-radius: 9999px !important;
   --portal-sidebar-chat-radius: 9999px !important;
@@ -1187,8 +1187,8 @@ html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] {
              side-panel toggle \`[|]\`, ⌄ View) = same \`.portal-chrome-button\` + icon-titlebar
    ══════════════════════════════════════════════════════════════════════════════════════════════ */
 
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] :is(.portal-chrome-button, .titlebar-icon-button),
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] :is(.portal-chrome-button, .titlebar-icon-button),
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"]
   :is(
     [data-titlebar-cluster],
     [data-slot="portal-chat-bar-tools"],
@@ -1209,7 +1209,7 @@ html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
 /* Resting + hover + focus-visible + press + open/expanded/selected: one circle, always.
    (portal-shell.css:252-267 sets :hover / [data-state='open'] / [aria-expanded] /
    [aria-current] / [aria-pressed] backgrounds — none of them may square the box back off.) */
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"]
   :is(.portal-chrome-button, .titlebar-icon-button):is(
     :hover,
     :focus-visible,
@@ -1219,7 +1219,7 @@ html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
     [aria-pressed="true"],
     [aria-current="page"]
   ),
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"]
   :is(
     [data-titlebar-cluster],
     [data-slot="portal-chat-bar-tools"],
@@ -1242,18 +1242,18 @@ html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
 
 /* Spacing: adjacent 28px circles in the chat bar sat 4px apart (stage.css:114-127).
    6px reads as a deliberate cluster instead of two touching discs. */
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="portal-chat-bar-tools"] {
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] [data-slot="portal-chat-bar-tools"] {
   gap: 0.375rem !important;
   padding-inline-start: 0.375rem !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="portal-chat-bar-leading"] {
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] [data-slot="portal-chat-bar-leading"] {
   gap: 0.375rem !important;
 }
 
 /* Zone header: 4px between its pills (portal-shell.css:44-48). Tab strip keeps 4px; the header's
    own leading/trailing tool lanes get the same 6px so the circles never kiss. */
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"]
   :is([data-titlebar-cluster], [data-slot="portal-chat-bar-tools"], [data-slot="portal-chat-bar-leading"])
   > :is(.portal-chrome-button, [data-slot="button"], [data-slot="portal-agent-settings"]):not(:only-child) {
   margin-inline-start: 0 !important;
@@ -1262,19 +1262,19 @@ html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
 /* ── Session-tab pill in the band ────────────────────────────────────────────────────────────
    portal-shell.css:1617-1631 \`.portal-session-tab-title\` = 30px pill, radius
    var(--portal-radius-control) (3px) → a sharp tile next to circular tools. */
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-session-tab-title {
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] .portal-session-tab-title {
   border-radius: 9999px !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-session-tab {
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] .portal-session-tab {
   gap: 0.375rem !important;
 }
 
 /* ── Zone tab strip ──────────────────────────────────────────────────────────────────────────
    portal-shell.css:1102-1114 \`[data-zone-tabstrip] [role='tab']\` radius = --portal-radius-control.
    portal-shell.css:1213-1220 scroll chevrons: 1px transparent border + 3px radius. */
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-zone-tabstrip] [role="tab"]:is(:hover, :focus-visible, :active, [data-active="true"]),
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-zone-tabstrip] :is([data-slot="pane-tab-scroll-left"], [data-slot="pane-tab-scroll-right"]) {
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] [data-zone-tabstrip] [role="tab"]:is(:hover, :focus-visible, :active, [data-active="true"]),
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] [data-zone-tabstrip] :is([data-slot="pane-tab-scroll-left"], [data-slot="pane-tab-scroll-right"]) {
   border-radius: 9999px !important;
 }
 
@@ -1291,29 +1291,29 @@ html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-zone-t
    Base: portal-shell.css:426-435  \`.portal-nav-search-btn\` radius 3px.
    ══════════════════════════════════════════════════════════════════════════════════════════════ */
 
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-nav-row,
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-nav-row:is(:hover, :focus-visible, :active, [aria-expanded="true"], [aria-current="page"], [aria-pressed="true"]),
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="global-nav"] .portal-nav-row,
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="global-nav"] .portal-nav-row:is(:hover, :focus-visible, :active, [aria-expanded="true"], [aria-current="page"], [aria-pressed="true"]) {
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] .portal-nav-row,
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] .portal-nav-row:is(:hover, :focus-visible, :active, [aria-expanded="true"], [aria-current="page"], [aria-pressed="true"]),
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] [data-slot="global-nav"] .portal-nav-row,
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] [data-slot="global-nav"] .portal-nav-row:is(:hover, :focus-visible, :active, [aria-expanded="true"], [aria-current="page"], [aria-pressed="true"]) {
   border-radius: 9999px !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="global-nav"] .portal-chrome-button,
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="global-nav"] :is(button, a)[data-size][data-variant].portal-chrome-button,
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="global-nav"] .portal-chrome-button:is(:hover, :focus-visible, :active, [data-state="open"], [aria-current="page"], [aria-pressed="true"]),
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-nav-search-btn,
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-nav-search-btn:is(:hover, :focus-visible) {
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] [data-slot="global-nav"] .portal-chrome-button,
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] [data-slot="global-nav"] :is(button, a)[data-size][data-variant].portal-chrome-button,
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] [data-slot="global-nav"] .portal-chrome-button:is(:hover, :focus-visible, :active, [data-state="open"], [aria-current="page"], [aria-pressed="true"]),
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] .portal-nav-search-btn,
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] .portal-nav-search-btn:is(:hover, :focus-visible) {
   border-radius: 9999px !important;
 }
 
 /* Hover fill + selected fill (plugin.js:411-421 states the same values but loses on
    specificity to portal-shell.css:484-493 — 0,5,0 vs 0,4,1). Re-asserted here. */
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-nav-row:hover {
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] .portal-nav-row:hover {
   background-color: #172343 !important;
   color: #F2F2F3 !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"]
   .portal-nav-row:is(
     [aria-current="page"],
     [aria-expanded="true"][data-slot="global-nav-settings"],
@@ -1326,7 +1326,7 @@ html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
   color: #F2F2F3 !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"]
   .portal-nav-row:is(
     [aria-current="page"],
     [aria-expanded="true"][data-slot="global-nav-settings"],
@@ -1339,8 +1339,8 @@ html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"]
 
 /* The rail's focus ring hugs the circle rather than a 3px rounded rect
    (portal-shell.css:495-498 sets outline + offset). */
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] .portal-nav-row:focus-visible,
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="global-nav"] .portal-chrome-button:focus-visible {
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] .portal-nav-row:focus-visible,
+html:root[data-hermes-theme="hermes-mobile"][data-shell="portal"] [data-slot="global-nav"] .portal-chrome-button:focus-visible {
   outline-color: #487BF2 !important;
   border-radius: 9999px !important;
 }
@@ -1360,7 +1360,7 @@ html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-slot="
    portal-sidebar.css:2677-2687 \`.portal-project-empty-new\`
    portal-sidebar.css:2295-2307 \`.portal-hidden-row\`
    portal-sidebar.css:2257-2275 \`.portal-hidden-heading\` */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     .portal-session-row,
     .portal-machine-row,
@@ -1377,39 +1377,39 @@ html:root[data-hermes-theme="hermes-midnight"]
 /* Hover / selected are painted on the pseudo layers (portal-sidebar.css:924-945). Pin their
    radius so a base re-declaration of \`border-radius: inherit\` can never square them, and pin
    the fills so the theme's #172343 / #1D1D42 wins over --portal-raw-ink-4 / brand-selected. */
-html:root[data-hermes-theme="hermes-midnight"] .portal-session-row::before,
-html:root[data-hermes-theme="hermes-midnight"] .portal-session-row::after {
+html:root[data-hermes-theme="hermes-mobile"] .portal-session-row::before,
+html:root[data-hermes-theme="hermes-mobile"] .portal-session-row::after {
   border-radius: inherit !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-session-row::before {
+html:root[data-hermes-theme="hermes-mobile"] .portal-session-row::before {
   background: #172343 !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-session-row::after {
+html:root[data-hermes-theme="hermes-mobile"] .portal-session-row::after {
   background: #1D1D42 !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-session-row[aria-current="page"] {
+html:root[data-hermes-theme="hermes-mobile"] .portal-session-row[aria-current="page"] {
   border-radius: 9999px !important;
   color: #F2F2F3 !important;
 }
 
 /* Nested chats inside a folder / branch keep the parent's right edge
    (portal-sidebar.css:738-761) — the pill radius must survive the indent rules. */
-html:root[data-hermes-theme="hermes-midnight"] .portal-branch-list .portal-session-row,
-html:root[data-hermes-theme="hermes-midnight"] .portal-agent-sessions .portal-branch-list .portal-session-row,
-html:root[data-hermes-theme="hermes-midnight"] .portal-branch-list .portal-session-item[data-branch-depth="2"] > .portal-session-row,
-html:root[data-hermes-theme="hermes-midnight"] .portal-branch-list .portal-session-item[data-branch-depth="3"] > .portal-session-row,
-html:root[data-hermes-theme="hermes-midnight"] .portal-branch-list .portal-session-item[data-branch-depth="4"] > .portal-session-row {
+html:root[data-hermes-theme="hermes-mobile"] .portal-branch-list .portal-session-row,
+html:root[data-hermes-theme="hermes-mobile"] .portal-agent-sessions .portal-branch-list .portal-session-row,
+html:root[data-hermes-theme="hermes-mobile"] .portal-branch-list .portal-session-item[data-branch-depth="2"] > .portal-session-row,
+html:root[data-hermes-theme="hermes-mobile"] .portal-branch-list .portal-session-item[data-branch-depth="3"] > .portal-session-row,
+html:root[data-hermes-theme="hermes-mobile"] .portal-branch-list .portal-session-item[data-branch-depth="4"] > .portal-session-row {
   border-radius: 9999px !important;
 }
 
 /* Row hover/press fills that are painted directly (not via ::before). */
-html:root[data-hermes-theme="hermes-midnight"] .portal-branch-more:hover,
-html:root[data-hermes-theme="hermes-midnight"] .portal-session-more:hover,
-html:root[data-hermes-theme="hermes-midnight"] .portal-project-empty-new:hover,
-html:root[data-hermes-theme="hermes-midnight"] .portal-hidden-row:hover {
+html:root[data-hermes-theme="hermes-mobile"] .portal-branch-more:hover,
+html:root[data-hermes-theme="hermes-mobile"] .portal-session-more:hover,
+html:root[data-hermes-theme="hermes-mobile"] .portal-project-empty-new:hover,
+html:root[data-hermes-theme="hermes-mobile"] .portal-hidden-row:hover {
   background: #172343 !important;
   border-radius: 9999px !important;
 }
@@ -1418,36 +1418,36 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-hidden-row:hover {
    plugins/hermes-bots/canonical-group-row.tsx:53-68 — RowButton, Tailwind \`rounded-md\` (6px),
    \`hover:bg-(--chrome-action-hover)\`, active \`bg-(--ui-row-active-background)\`, and a 32px
    \`size-8 rounded-md\` icon tile. It is a TWO-LINE row (name + member line) → 16px, per the
-   Midnight language, with a 12px icon tile.
+   Mobile language, with a 12px icon tile.
    app/chat/sidebar/portal/portal-group-chats.tsx:207-215 — the legacy row reuses
    \`.portal-session-row\`, so 3a already covers it. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="canonical-group-row"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="canonical-group-row"] {
   border-radius: 16px !important;
   background-color: transparent !important;
   box-shadow: inset 0 0 0 1px transparent !important;
   color: #F2F2F3 !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="canonical-group-row"]:hover {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="canonical-group-row"]:hover {
   background-color: #172343 !important;
   box-shadow: inset 0 0 0 1px #353653 !important;
   border-radius: 16px !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="canonical-group-row"]:is([aria-current="page"], [data-active="true"]) {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="canonical-group-row"]:is([aria-current="page"], [data-active="true"]) {
   background-color: #1D1D42 !important;
   box-shadow: inset 0 0 0 1px #353653 !important;
   border-radius: 16px !important;
   color: #F2F2F3 !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="canonical-group-row"]:focus-visible {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="canonical-group-row"]:focus-visible {
   border-radius: 16px !important;
   outline-color: #487BF2 !important;
 }
 
 /* The row's leading icon box (canonical-group-row.tsx:64-68: 34px slot + 32px tile). */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="canonical-group-row"] > span:first-child > span {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="canonical-group-row"] > span:first-child > span {
   border-radius: 12px !important;
   background-color: #172343 !important;
   box-shadow: inset 0 0 0 1px #353653 !important;
@@ -1455,7 +1455,7 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="canonical-group-row"]
 }
 
 /* The legacy row's leading glyph has no box of its own (portal-sidebar.css:1134-1137). */
-html:root[data-hermes-theme="hermes-midnight"] .portal-group-icon {
+html:root[data-hermes-theme="hermes-mobile"] .portal-group-icon {
   color: #A5A6BA !important;
 }
 
@@ -1466,22 +1466,22 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-group-icon {
         radius --portal-sidebar-row-radius, hover \`--portal-sidebar-hover\`.
    Tokens above give 20px card + #172343 fill; the 40px heading with 9999px ends at exactly
    20px, so a hovered closed card and its stadium heading share one silhouette. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="gateway-group"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="gateway-group"] {
   border-radius: 20px !important;
   background: #172343 !important;
   box-shadow: inset 0 0 0 1px #353653 !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="gateway-group"] > [data-slot="gateway-heading"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="gateway-group"] > [data-slot="gateway-heading"] {
   border-radius: 20px !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="gateway-group"][data-open="true"] > [data-slot="gateway-heading"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="gateway-group"][data-open="true"] > [data-slot="gateway-heading"] {
   border-radius: 20px 20px 0 0 !important;
 }
 
 /* The agent list inside an open card takes that card's top corners (portal-sidebar.css:681-699). */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="agent-section"] .portal-section-scroll {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="agent-section"] .portal-section-scroll {
   border-radius: 20px 20px 0 0 !important;
 }
 
@@ -1489,7 +1489,7 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="agent-section"] .port
    portal-sidebar.css:1618-1645 \`[data-slot='agent-heading']\` radius 9px, colour-mix fill,
    CRT texture ::before at 5%, outline 1px --portal-agent-card-rule.
    Tokens above: 18px, #172343 / #1D1D42, #353653 rim, texture off. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="agent-heading"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="agent-heading"] {
   border-radius: 18px !important;
   background: #172343 !important;
   box-shadow: none !important;
@@ -1497,23 +1497,23 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="agent-heading"] {
   outline-offset: -1px !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="agent-heading"][data-active-agent] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="agent-heading"][data-active-agent] {
   background: #1D1D42 !important;
   border-radius: 18px !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="agent-heading"]:hover {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="agent-heading"]:hover {
   background: #1D1D42 !important;
   border-radius: 18px !important;
 }
 
 /* The card's CRT texture layer must not re-paint a square behind the rounded card. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="agent-heading"]::before {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="agent-heading"]::before {
   border-radius: inherit !important;
   opacity: 0 !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="agent-heading"]:has(.portal-agent-chat:focus-visible) {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="agent-heading"]:has(.portal-agent-chat:focus-visible) {
   border-radius: 18px !important;
   outline-color: #487BF2 !important;
 }
@@ -1531,7 +1531,7 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="agent-heading"]:has(.
    portal-sidebar.css:2619-2625  \`.portal-project-action-btn\`
    portal-sidebar.css:2368-2374  \`.portal-hidden-show\`
    portal-sidebar.css:2845        \`.portal-device-menu-close\` */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     .portal-row-action,
     .portal-agent-collapse,
@@ -1555,7 +1555,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   border-radius: 9999px !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     .portal-row-action,
     .portal-agent-collapse,
@@ -1579,7 +1579,7 @@ html:root[data-hermes-theme="hermes-midnight"]
 
 /* New chat's inner button keeps the pill clip of its parent (portal-sidebar.css:189-197 sets
    \`border-radius: 0\` so the two halves meet flat — the parent's 9999px + overflow:hidden holds). */
-html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar .portal-new-session > button {
+html:root[data-hermes-theme="hermes-mobile"] .portal-sidebar .portal-new-session > button {
   border-radius: 0 !important;
 }
 
@@ -1589,59 +1589,59 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar .portal-new-sessi
    portal-sidebar.css:2514+     \`.portal-project-import-banner\` (radius 3px via row token — a
                                 full-width notice, kept soft-square on purpose)
    portal-sidebar.css:590-602   \`.portal-section-count\`        radius 10px badge */
-html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar-filter-bar {
+html:root[data-hermes-theme="hermes-mobile"] .portal-sidebar-filter-bar {
   border-radius: 9999px !important;
   background: #172343 !important;
   box-shadow: inset 0 0 0 1px #353653 !important;
   color: #A5A6BA !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-project-import-banner {
+html:root[data-hermes-theme="hermes-mobile"] .portal-project-import-banner {
   border-radius: 14px !important;
   background: #172343 !important;
   box-shadow: inset 0 0 0 1px #353653 !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-section-count {
+html:root[data-hermes-theme="hermes-mobile"] .portal-section-count {
   border-radius: 9999px !important;
 }
 
 /* Section captions read as text, not boxes — no square hover plate. (\`.portal-hidden-heading\` is
    sticky and must stay OPAQUE — portal-sidebar.css:2268 — so only its radius is forced here.) */
-html:root[data-hermes-theme="hermes-midnight"] .portal-section-header {
+html:root[data-hermes-theme="hermes-mobile"] .portal-section-header {
   border-radius: 9999px !important;
   background: transparent !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-hidden-heading {
+html:root[data-hermes-theme="hermes-mobile"] .portal-hidden-heading {
   border-radius: 9999px !important;
   background: var(--portal-sidebar-background) !important;
 }
 
 /* Pinned shelf / hidden tray drop targets and the per-section focus ring
    (portal-sidebar.css:535-539 border-radius: --portal-radius-control). */
-html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar .portal-section[data-session-drop-hover="true"] {
+html:root[data-hermes-theme="hermes-mobile"] .portal-sidebar .portal-section[data-session-drop-hover="true"] {
   border-radius: 16px !important;
   outline-color: #487BF2 !important;
 }
 
 /* Empty-pin invitation card (portal-sidebar.css:2403-2418). */
-html:root[data-hermes-theme="hermes-midnight"] .portal-pinned-empty {
+html:root[data-hermes-theme="hermes-mobile"] .portal-pinned-empty {
   border-radius: 16px !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-pinned-empty-icon {
+html:root[data-hermes-theme="hermes-mobile"] .portal-pinned-empty-icon {
   border-radius: 9999px !important;
 }
 
 /* ── 3g · Device dropdown rows (HADESK-435) ──────────────────────────────────────────────────
    portal-sidebar.css:2968+ \`.portal-device-action\` 36px rows, radius 6px → soft-square inside
    the 18px popover, per the two-line-row rule. */
-html:root[data-hermes-theme="hermes-midnight"] .portal-device-action {
+html:root[data-hermes-theme="hermes-mobile"] .portal-device-action {
   border-radius: 12px !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-device-action:hover {
+html:root[data-hermes-theme="hermes-mobile"] .portal-device-action:hover {
   background: #172343 !important;
   border-radius: 12px !important;
 }
@@ -1650,7 +1650,7 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-device-action:hover {
    4 · Keyboard focus parity — every pill keeps its pill ring (Chromium follows border-radius
        for \`outline\`, so these only fix offsets/colour, never the shape).
    ══════════════════════════════════════════════════════════════════════════════════════════════ */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(.portal-session-row, .portal-project-row, .portal-session-more, .portal-branch-more, .portal-hidden-row):focus-visible {
   border-radius: 9999px !important;
   outline-color: #487BF2 !important;
@@ -1658,7 +1658,7 @@ html:root[data-hermes-theme="hermes-midnight"]
 
 /* ── B · FLAT MATTE INPUTS, SEARCH, TEXTAREA, SELECT TRIGGERS ──────────────────────────────── */
 /* ════════════════════════════════════════════════════════════════════════════
-   Hermes Midnight — flat matte input patch
+   Hermes Mobile — flat matte input patch
    Scope: every single-line input, search bar, textarea, select trigger and
    combobox trigger in Hermes Desktop (apps/desktop/src).
 
@@ -1673,7 +1673,7 @@ html:root[data-hermes-theme="hermes-midnight"]
                      multi-line textarea = 18px
 
    Notes on specificity
-     · Every rule is prefixed html:root[data-hermes-theme="hermes-midnight"].
+     · Every rule is prefixed html:root[data-hermes-theme="hermes-mobile"].
      · Rules are unlayered, so they beat Tailwind utilities (@layer utilities)
        and the components layer without !important.
      · plugin.js already ships (0,3,1)-weight rules for .mp-search /
@@ -1683,7 +1683,7 @@ html:root[data-hermes-theme="hermes-midnight"]
        deliberate specificity bump, not a typo, and it does not widen the match.
    ════════════════════════════════════════════════════════════════════════════ */
 
-html:root[data-hermes-theme="hermes-midnight"] {
+html:root[data-hermes-theme="hermes-mobile"] {
   --hm-field-fill: #0c1b3c;
   --hm-field-stroke: #232e50;
   --hm-field-stroke-hover: #2c3a5e;
@@ -1702,7 +1702,7 @@ html:root[data-hermes-theme="hermes-midnight"] {
    truth for Input, Textarea and SelectTrigger visual chrome; it is painted by
    styles.css:1616-1652 with a translucent color-mix fill, a tinted border and
    --dt-input-inset shadow. Replace all three with the flat matte recipe. */
-html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome {
+html:root[data-hermes-theme="hermes-mobile"] .desktop-input-chrome {
   background: var(--hm-field-fill);
   background-image: none;
   border: 1px solid var(--hm-field-stroke);
@@ -1713,7 +1713,7 @@ html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome {
     background-color 140ms ease-out;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:hover {
+html:root[data-hermes-theme="hermes-mobile"] .desktop-input-chrome:hover {
   background: var(--hm-field-fill);
   border-color: var(--hm-field-stroke-hover);
   box-shadow: none;
@@ -1721,9 +1721,9 @@ html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:hover {
 
 /* data-state='open' keeps a select trigger looking focused while its dropdown
    owns the focus (styles.css:1627-1635 does the same for the stock theme). */
-html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:focus,
-html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:focus-within,
-html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome[data-state="open"] {
+html:root[data-hermes-theme="hermes-mobile"] .desktop-input-chrome:focus,
+html:root[data-hermes-theme="hermes-mobile"] .desktop-input-chrome:focus-within,
+html:root[data-hermes-theme="hermes-mobile"] .desktop-input-chrome[data-state="open"] {
   background: var(--hm-field-fill);
   border-color: var(--hm-field-stroke-focus);
   box-shadow: none;
@@ -1731,23 +1731,23 @@ html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome[data-state=
 }
 
 /* Keyboard-only faint ring, the accessibility allowance for a shadowless theme. */
-html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:focus-visible {
+html:root[data-hermes-theme="hermes-mobile"] .desktop-input-chrome:focus-visible {
   box-shadow: 0 0 0 1px var(--hm-field-focus-ring);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome[aria-invalid="true"],
-html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome[aria-invalid="true"]:hover {
+html:root[data-hermes-theme="hermes-mobile"] .desktop-input-chrome[aria-invalid="true"],
+html:root[data-hermes-theme="hermes-mobile"] .desktop-input-chrome[aria-invalid="true"]:hover {
   border-color: var(--hm-field-invalid);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome::placeholder {
+html:root[data-hermes-theme="hermes-mobile"] .desktop-input-chrome::placeholder {
   color: var(--hm-field-placeholder);
   opacity: 1;
 }
 
 /* Adorned fields: the wrapper owns the chrome, the inner <input> stays invisible
    (components/ui/input.tsx:29-45, data-field="bare"). */
-html:root[data-hermes-theme="hermes-midnight"] [data-field="bare"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-field="bare"] {
   background: transparent;
   background-image: none;
   border: 0;
@@ -1755,7 +1755,7 @@ html:root[data-hermes-theme="hermes-midnight"] [data-field="bare"] {
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-field="bare"]::placeholder {
+html:root[data-hermes-theme="hermes-mobile"] [data-field="bare"]::placeholder {
   color: var(--hm-field-placeholder);
   opacity: 1;
 }
@@ -1768,7 +1768,7 @@ html:root[data-hermes-theme="hermes-midnight"] [data-field="bare"]::placeholder 
    :is([data-slot]) term every one of those fields genuinely carries. That term
    is the one-step specificity lift that lets the matte recipe win without
    !important. */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-page-surface],
     [data-zone-page],
@@ -1789,7 +1789,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-page-surface],
     [data-zone-page],
@@ -1805,7 +1805,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   border-color: var(--hm-field-stroke-hover);
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-page-surface],
     [data-zone-page],
@@ -1827,7 +1827,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   outline: none;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-page-surface],
     [data-zone-page],
@@ -1845,7 +1845,7 @@ html:root[data-hermes-theme="hermes-midnight"]
 }
 
 /* Compact + inline sizes keep a 14px corner instead of a full pill. */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-page-surface],
     [data-zone-page],
@@ -1858,7 +1858,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   :is([data-slot="input"], [data-slot="input-group"])[data-field-size="xs"]:is([data-slot]):not(
     [data-field="bare"]
   ):not([data-slot="input-group"] [data-slot="input"]),
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-page-surface],
     [data-zone-page],
@@ -1875,7 +1875,7 @@ html:root[data-hermes-theme="hermes-midnight"]
 }
 
 /* Multi-line fields inside the same contract get the 18px corner. */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-page-surface],
     [data-zone-page],
@@ -1892,7 +1892,7 @@ html:root[data-hermes-theme="hermes-midnight"]
 }
 
 /* Select triggers inside the contract (stock: portal-controls.css:454-488). */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-page-surface],
     [data-zone-page],
@@ -1913,7 +1913,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-page-surface],
     [data-zone-page],
@@ -1929,7 +1929,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   border-color: var(--hm-field-stroke-hover);
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-page-surface],
     [data-zone-page],
@@ -1946,7 +1946,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   box-shadow: none;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-page-surface],
     [data-zone-page],
@@ -1959,7 +1959,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   [data-slot="select-trigger"][data-field-size="xs"]:is([data-slot="select-trigger"]):not(
     [data-slot="input-group"] [data-slot="input"]
   ),
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-page-surface],
     [data-zone-page],
@@ -1977,7 +1977,7 @@ html:root[data-hermes-theme="hermes-midnight"]
 
 /* Invalid fields keep the danger rim through hover and focus (stock:
    portal-controls.css:401-441, (0,8,0) and (0,9,0)). */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-page-surface],
     [data-zone-page],
@@ -1997,7 +1997,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   box-shadow: none;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   :is(
     [data-page-surface],
     [data-zone-page],
@@ -2025,26 +2025,26 @@ html:root[data-hermes-theme="hermes-midnight"]
    controlVariants hard-codes rounded-[2.5px] (control.ts:11); the redesign
    fields size themselves by data-field-size (portal-controls.css:339-399), so
    compact sizes keep a 14px corner instead of a full pill. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="input"]:not([data-field="bare"]),
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="input-group"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="select-trigger"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="searchable-select-trigger"],
-html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="input"]:not([data-field="bare"]),
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="input-group"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="select-trigger"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="searchable-select-trigger"],
+html:root[data-hermes-theme="hermes-mobile"] .desktop-input-chrome {
   border-radius: var(--hm-field-radius);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="input"][data-field-size="xs"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="input"][data-field-size="sm"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="input-group"][data-field-size="xs"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="input-group"][data-field-size="sm"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="select-trigger"][data-field-size="xs"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="select-trigger"][data-field-size="sm"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="input"][data-field-size="xs"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="input"][data-field-size="sm"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="input-group"][data-field-size="xs"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="input-group"][data-field-size="sm"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="select-trigger"][data-field-size="xs"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="select-trigger"][data-field-size="sm"] {
   border-radius: var(--hm-field-radius-compact);
 }
 
 /* ── Radii: multi-line → 18px ────────────────────────────────────────────────
    components/ui/textarea.tsx:15 keeps min-h-16; only the corners change. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="textarea"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="textarea"] {
   border-radius: var(--hm-field-radius-multiline);
   background: var(--hm-field-fill);
   background-image: none;
@@ -2053,14 +2053,14 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="textarea"] {
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="textarea"]::placeholder {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="textarea"]::placeholder {
   color: var(--hm-field-placeholder);
   opacity: 1;
 }
 
 /* Select trigger placeholder state (discriminator: data-placeholder, set by
    Radix on an empty SelectValue). */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="select-trigger"][data-placeholder] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="select-trigger"][data-placeholder] {
   color: var(--hm-field-placeholder);
 }
 
@@ -2070,11 +2070,11 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="select-trigger"][data
      variant="box"       → the wrapper is the pill, the <input> is transparent
      variant="underline" → transparent, 1px bottom rule only, recedes at rest
    Never paint the inner <input>: the wrapper owns the chrome. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="search-field"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="search-field"] {
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="search-field"] > input {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="search-field"] > input {
   background: transparent;
   background-image: none;
   border: 0;
@@ -2082,12 +2082,12 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="search-field"] > inpu
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="search-field"] > input::placeholder {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="search-field"] > input::placeholder {
   color: var(--hm-field-placeholder);
   opacity: 1;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="search-field"][data-variant="box"]:is(
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="search-field"][data-variant="box"]:is(
     [data-slot="search-field"]
   ) {
   background: var(--hm-field-fill);
@@ -2097,12 +2097,12 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="search-field"][data-v
   box-shadow: none;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="search-field"][data-variant="box"]:is([data-slot="search-field"]):hover {
   border-color: var(--hm-field-stroke-hover);
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="search-field"][data-variant="box"]:is([data-slot="search-field"]):focus-within {
   border-color: var(--hm-field-stroke-focus);
   box-shadow: none;
@@ -2111,7 +2111,7 @@ html:root[data-hermes-theme="hermes-midnight"]
 /* Sidebar session search (portal-sidebar-head.tsx:147-187 → SearchField with
    containerClassName="portal-sidebar-search"; stock look in
    portal-sidebar.css:352-370 as a 3px-rim bare row). Make it the same pill. */
-html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar-search {
+html:root[data-hermes-theme="hermes-mobile"] .portal-sidebar-search {
   background: var(--hm-field-fill);
   border: 1px solid var(--hm-field-stroke);
   border-radius: var(--hm-field-radius);
@@ -2119,20 +2119,20 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar-search {
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar-search:hover {
+html:root[data-hermes-theme="hermes-mobile"] .portal-sidebar-search:hover {
   background: var(--hm-field-fill);
   border-color: var(--hm-field-stroke-hover);
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar-search:focus-within {
+html:root[data-hermes-theme="hermes-mobile"] .portal-sidebar-search:focus-within {
   background: var(--hm-field-fill);
   border-color: var(--hm-field-stroke-focus);
   box-shadow: none;
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar-search > input::placeholder {
+html:root[data-hermes-theme="hermes-mobile"] .portal-sidebar-search > input::placeholder {
   color: var(--hm-field-placeholder);
   opacity: 1;
 }
@@ -2146,7 +2146,7 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar-search > input::p
    leading SearchIcon (line 71) and a bottom-only rule; the 'menu' variant
    (line 45-63) is a bare row inside a popover. Target the icon-bearing palette
    wrapper for the pill so menu pickers keep their flat row. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="command-input-wrapper"]:has(> svg) {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="command-input-wrapper"]:has(> svg) {
   height: 2.75rem;
   border: 1px solid var(--hm-field-stroke);
   border-radius: var(--hm-field-radius);
@@ -2155,14 +2155,14 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="command-input-wrapper
   box-shadow: none;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="command-input-wrapper"]:has(> svg):focus-within {
   border-color: var(--hm-field-stroke-focus);
 }
 
 /* Dialog palette (Cmd+K overlay, model picker dialog): identical look, bumped
    past plugin.js's (0,5,1) dialog-scoped rule. */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="dialog-content"]:has([data-slot="command"])
   [data-slot="command-input-wrapper"]:is([data-slot="command-input-wrapper"]) {
   border: 1px solid var(--hm-field-stroke);
@@ -2172,30 +2172,30 @@ html:root[data-hermes-theme="hermes-midnight"]
   box-shadow: none;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="dialog-content"]:has([data-slot="command"])
   [data-slot="command-input-wrapper"]:is([data-slot="command-input-wrapper"]):focus-within,
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="dialog-content"]:has([data-slot="command"])
   [data-slot="command-input-wrapper"]:is([data-slot="command-input-wrapper"]):has(> input:focus) {
   border-color: var(--hm-field-stroke-focus);
 }
 
 /* The palette input itself is always borderless — its wrapper is the pill. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="command-input"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="command-input"] {
   background: transparent;
   border: 0;
   box-shadow: none;
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="command-input"]::placeholder {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="command-input"]::placeholder {
   color: var(--hm-field-placeholder);
   opacity: 1;
 }
 
 /* 'menu' variant: a hairline row, not a box — keep it borderless, recolor only. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="command-input-wrapper"]:not(:has(> svg)) {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="command-input-wrapper"]:not(:has(> svg)) {
   border-color: var(--hm-field-stroke);
 }
 
@@ -2203,8 +2203,8 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="command-input-wrapper
    app/shell/model-picker/filter-controls.tsx:272-286 (.mp-search,
    .mp-search-icon, .mp-search-input) styled stock in
    model-picker-filters.css:29-65. plugin.js already repaints it with the old
-   midnight palette (#0C0C2C / #353653), hence the specificity bump below. */
-html:root[data-hermes-theme="hermes-midnight"] .mp-search:is(.mp-search) {
+   Hermes Mobile palette (#0C0C2C / #353653), hence the specificity bump below. */
+html:root[data-hermes-theme="hermes-mobile"] .mp-search:is(.mp-search) {
   border: 1px solid var(--hm-field-stroke);
   border-radius: var(--hm-field-radius);
   background: var(--hm-field-fill);
@@ -2212,21 +2212,21 @@ html:root[data-hermes-theme="hermes-midnight"] .mp-search:is(.mp-search) {
   box-shadow: none;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-search:is(.mp-search):hover {
+html:root[data-hermes-theme="hermes-mobile"] .mp-search:is(.mp-search):hover {
   border-color: var(--hm-field-stroke-hover);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-search:is(.mp-search):has(:focus-visible),
-html:root[data-hermes-theme="hermes-midnight"] .mp-search:is(.mp-search):focus-within {
+html:root[data-hermes-theme="hermes-mobile"] .mp-search:is(.mp-search):has(:focus-visible),
+html:root[data-hermes-theme="hermes-mobile"] .mp-search:is(.mp-search):focus-within {
   border-color: var(--hm-field-stroke-focus);
   box-shadow: none;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-search-icon:is(.mp-search-icon) {
+html:root[data-hermes-theme="hermes-mobile"] .mp-search-icon:is(.mp-search-icon) {
   color: var(--hm-field-placeholder);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-search-input:is(.mp-search-input) {
+html:root[data-hermes-theme="hermes-mobile"] .mp-search-input:is(.mp-search-input) {
   background: transparent;
   border: 0;
   outline: none;
@@ -2234,7 +2234,7 @@ html:root[data-hermes-theme="hermes-midnight"] .mp-search-input:is(.mp-search-in
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .mp-search-input:is(.mp-search-input)::placeholder {
+html:root[data-hermes-theme="hermes-mobile"] .mp-search-input:is(.mp-search-input)::placeholder {
   color: var(--hm-field-placeholder);
   opacity: 1;
 }
@@ -2243,7 +2243,7 @@ html:root[data-hermes-theme="hermes-midnight"] .mp-search-input:is(.mp-search-in
    app/capabilities/connectors/redesign/connections-filter.tsx:245-259 and
    app/messaging/portal-list.tsx:183-195 (.conn-search / .msg-search +
    .conn-search-icon / .conn-search-clear), stock in connections.css:165-229. */
-html:root[data-hermes-theme="hermes-midnight"] .conn-search {
+html:root[data-hermes-theme="hermes-mobile"] .conn-search {
   border: 1px solid var(--hm-field-stroke);
   border-radius: var(--hm-field-radius);
   background: var(--hm-field-fill);
@@ -2252,35 +2252,35 @@ html:root[data-hermes-theme="hermes-midnight"] .conn-search {
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .conn-search:hover {
+html:root[data-hermes-theme="hermes-mobile"] .conn-search:hover {
   border-color: var(--hm-field-stroke-hover);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .conn-search:focus-within {
+html:root[data-hermes-theme="hermes-mobile"] .conn-search:focus-within {
   border-color: var(--hm-field-stroke-focus);
   box-shadow: none;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .conn-search-icon {
+html:root[data-hermes-theme="hermes-mobile"] .conn-search-icon {
   color: var(--hm-field-placeholder);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .conn-search > input,
-html:root[data-hermes-theme="hermes-midnight"] .conn-search input {
+html:root[data-hermes-theme="hermes-mobile"] .conn-search > input,
+html:root[data-hermes-theme="hermes-mobile"] .conn-search input {
   background: transparent;
   border: 0;
   box-shadow: none;
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .conn-search input::placeholder {
+html:root[data-hermes-theme="hermes-mobile"] .conn-search input::placeholder {
   color: var(--hm-field-placeholder);
   opacity: 1;
 }
 
 /* The Connections page sticky bar re-declares this field's corner and rim at
    (0,5,0) (page-search-shell.css:397-404), so it needs its own step. */
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   .page-redesigned
   .portal-page-sticky-controls
   .conn-search:is(.conn-search) {
@@ -2289,7 +2289,7 @@ html:root[data-hermes-theme="hermes-midnight"]
   background: var(--hm-field-fill);
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   .page-redesigned
   .portal-page-sticky-controls
   .conn-search:is(.conn-search):focus-within {
@@ -2299,7 +2299,7 @@ html:root[data-hermes-theme="hermes-midnight"]
 /* ── Settings home header search ─────────────────────────────────────────────
    app/settings/settings-home.tsx:107-123 — a field-shaped <button> that opens
    the ⌘K settings palette (stock: global-overviews.css:1165-1192). */
-html:root[data-hermes-theme="hermes-midnight"] .settings-home-search {
+html:root[data-hermes-theme="hermes-mobile"] .settings-home-search {
   border: 1px solid var(--hm-field-stroke);
   border-radius: var(--hm-field-radius);
   background: var(--hm-field-fill);
@@ -2308,23 +2308,23 @@ html:root[data-hermes-theme="hermes-midnight"] .settings-home-search {
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .settings-home-search:hover {
+html:root[data-hermes-theme="hermes-mobile"] .settings-home-search:hover {
   border-color: var(--hm-field-stroke-hover);
   background: var(--hm-field-fill);
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .settings-home-search:focus-visible {
+html:root[data-hermes-theme="hermes-mobile"] .settings-home-search:focus-visible {
   outline: none;
   border-color: var(--hm-field-stroke-focus);
   box-shadow: 0 0 0 1px var(--hm-field-focus-ring);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .settings-home-search-label {
+html:root[data-hermes-theme="hermes-mobile"] .settings-home-search-label {
   color: var(--hm-field-placeholder);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .settings-home-search-hint {
+html:root[data-hermes-theme="hermes-mobile"] .settings-home-search-hint {
   color: var(--hm-field-placeholder);
 }
 
@@ -2332,23 +2332,23 @@ html:root[data-hermes-theme="hermes-midnight"] .settings-home-search-hint {
    app/settings/profile-scope.tsx:139-156 (.portal-scope-search +
    .portal-scope-search-input, stock in global-overviews.css:1346-1370). The
    popover row keeps its hairline; only ink and the focus tint change. */
-html:root[data-hermes-theme="hermes-midnight"] .portal-scope-search {
+html:root[data-hermes-theme="hermes-mobile"] .portal-scope-search {
   border-bottom-color: var(--hm-field-stroke);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-scope-search:focus-within {
+html:root[data-hermes-theme="hermes-mobile"] .portal-scope-search:focus-within {
   border-bottom-color: var(--hm-field-stroke-focus);
   box-shadow: none;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-scope-search-input {
+html:root[data-hermes-theme="hermes-mobile"] .portal-scope-search-input {
   background: transparent;
   border: 0;
   box-shadow: none;
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] .portal-scope-search-input::placeholder {
+html:root[data-hermes-theme="hermes-mobile"] .portal-scope-search-input::placeholder {
   color: var(--hm-field-placeholder);
   opacity: 1;
 }
@@ -2356,23 +2356,23 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-scope-search-input::place
 /* ── In-menu filter input ────────────────────────────────────────────────────
    components/ui/dropdown-menu.tsx:196-242 (DropdownMenuSearch): a borderless
    row inside a menu — nothing to paint, only ink and the focus hairline. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-search"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="dropdown-menu-search"] {
   box-shadow: none;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-search"] > input {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="dropdown-menu-search"] > input {
   background: transparent;
   border: 0;
   box-shadow: none;
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-search"] > input::placeholder {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="dropdown-menu-search"] > input::placeholder {
   color: var(--hm-field-placeholder);
   opacity: 1;
 }
 
-html:root[data-hermes-theme="hermes-midnight"]
+html:root[data-hermes-theme="hermes-mobile"]
   [data-slot="dropdown-menu-search"]:has(> input:focus) {
   box-shadow: inset 0 -1px 0 var(--hm-field-stroke-focus);
 }
@@ -2380,14 +2380,14 @@ html:root[data-hermes-theme="hermes-midnight"]
 /* ── Find-in-page bar ────────────────────────────────────────────────────────
    components/find-bar.tsx:294-320: the floating bar is the surface, so the
    search input stays transparent and borderless inside it. */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="find-bar"] input {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="find-bar"] input {
   background: transparent;
   border: 0;
   box-shadow: none;
   color: var(--hm-field-text);
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="find-bar"] input::placeholder {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="find-bar"] input::placeholder {
   color: var(--hm-field-placeholder);
   opacity: 1;
 }
@@ -2395,8 +2395,8 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="find-bar"] input::pla
 /* ── Disabled fields stay flat ───────────────────────────────────────────────
    Tailwind's disabled:opacity-50 (control.ts:11) is kept, but the matte rim
    must not advertise a hover affordance while the field is inert. */
-html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:disabled,
-html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:disabled:hover {
+html:root[data-hermes-theme="hermes-mobile"] .desktop-input-chrome:disabled,
+html:root[data-hermes-theme="hermes-mobile"] .desktop-input-chrome:disabled:hover {
   background: var(--hm-field-fill);
   border-color: var(--hm-field-stroke);
   box-shadow: none;
@@ -2404,41 +2404,41 @@ html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:disabled:ho
 
 /* ── High-contrast + reduced-motion guardrails ───────────────────────────────*/
 @media (forced-colors: active) {
-  html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome:focus-visible,
-  html:root[data-hermes-theme="hermes-midnight"] [data-slot="search-field"][data-variant="box"]:has(> input:focus-visible),
-  html:root[data-hermes-theme="hermes-midnight"] [data-slot="command-input-wrapper"]:has(> input:focus-visible) {
+  html:root[data-hermes-theme="hermes-mobile"] .desktop-input-chrome:focus-visible,
+  html:root[data-hermes-theme="hermes-mobile"] [data-slot="search-field"][data-variant="box"]:has(> input:focus-visible),
+  html:root[data-hermes-theme="hermes-mobile"] [data-slot="command-input-wrapper"]:has(> input:focus-visible) {
     outline: 2px solid Highlight;
     outline-offset: 2px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:root[data-hermes-theme="hermes-midnight"] .desktop-input-chrome {
+  html:root[data-hermes-theme="hermes-mobile"] .desktop-input-chrome {
     transition: none;
   }
 }
 
 /* ── C · BUTTONS / BADGES / DIALOGS / PANES ────────────────────────────────────────────────── */
-/* Hermes Midnight — Buttons, Badges, Dialogs, Cards & Pane Controls Patch
- * All selectors prefixed with html:root[data-hermes-theme="hermes-midnight"]
+/* Hermes Mobile — Buttons, Badges, Dialogs, Cards & Pane Controls Patch
+ * All selectors prefixed with html:root[data-hermes-theme="hermes-mobile"]
  */
 
 /* 1. Shared Button Primitives (src/components/ui/button.tsx) */
-html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size][data-variant]:not([data-variant="grip"]):not([data-variant="link"]):not([data-variant="text"]):not([data-variant="textStrong"]):not([data-slot="segmented-control"] *) {
+html:root[data-hermes-theme="hermes-mobile"] :is(button, a)[data-size][data-variant]:not([data-variant="grip"]):not([data-variant="link"]):not([data-variant="text"]):not([data-variant="textStrong"]):not([data-slot="segmented-control"] *) {
   border-radius: 9999px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size][data-variant="default"] {
+html:root[data-hermes-theme="hermes-mobile"] :is(button, a)[data-size][data-variant="default"] {
   background-color: #487BF2;
   color: #F2F2F3;
   border-radius: 9999px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size][data-variant="default"]:hover {
+html:root[data-hermes-theme="hermes-mobile"] :is(button, a)[data-size][data-variant="default"]:hover {
   background-color: #5A8AF5;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size]:is([data-variant="secondary"], [data-variant="outline"], [data-variant="chip"]) {
+html:root[data-hermes-theme="hermes-mobile"] :is(button, a)[data-size]:is([data-variant="secondary"], [data-variant="outline"], [data-variant="chip"]) {
   background-color: #172343;
   border: 1px solid #353653;
   box-shadow: none;
@@ -2446,167 +2446,167 @@ html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size]:is([dat
   border-radius: 9999px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size]:is([data-variant="secondary"], [data-variant="outline"], [data-variant="chip"]):hover {
+html:root[data-hermes-theme="hermes-mobile"] :is(button, a)[data-size]:is([data-variant="secondary"], [data-variant="outline"], [data-variant="chip"]):hover {
   background-color: #1D1D42;
   border-color: #353653;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size][data-variant="ghost"] {
+html:root[data-hermes-theme="hermes-mobile"] :is(button, a)[data-size][data-variant="ghost"] {
   background-color: transparent;
   border-color: transparent;
   border-radius: 9999px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size][data-variant="ghost"]:hover {
+html:root[data-hermes-theme="hermes-mobile"] :is(button, a)[data-size][data-variant="ghost"]:hover {
   background-color: #17284E;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] :is(button, a)[data-size^="icon"][data-variant] {
+html:root[data-hermes-theme="hermes-mobile"] :is(button, a)[data-size^="icon"][data-variant] {
   border-radius: 9999px;
 }
 
 /* 2. Badges & Chips (src/components/ui/badge.tsx) */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="badge"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="badge"] {
   border-radius: 9999px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="badge"]:is([data-variant="default"], [data-variant="muted"], [data-variant="outline"]) {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="badge"]:is([data-variant="default"], [data-variant="muted"], [data-variant="outline"]) {
   background-color: #2D2D4E;
   border: 1px solid #353653;
   color: #C5C5D3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="badge"][data-variant="solid"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="badge"][data-variant="solid"] {
   background-color: #487BF2;
   border: 1px solid transparent;
   color: #F2F2F3;
 }
 
 /* 3. Dialogs, Sheets, Popovers, Tooltips & Alerts */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="dialog-content"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="dialog-content"] {
   background-color: #172343;
   border: 1px solid #353653;
   border-radius: 22px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="dialog-close-button"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="sheet-close"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="dialog-close-button"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="sheet-close"] {
   border-radius: 9999px;
   background-color: transparent;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="dialog-close-button"]:hover,
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="sheet-close"]:hover {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="dialog-close-button"]:hover,
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="sheet-close"]:hover {
   background-color: #17284E;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="sheet-content"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="sheet-content"] {
   background-color: #172343;
   border-color: #353653;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="sheet-content"][data-sheet-side="right"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="sheet-content"][data-sheet-side="right"] {
   border-top-left-radius: 20px;
   border-bottom-left-radius: 20px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="sheet-content"][data-sheet-side="left"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="sheet-content"][data-sheet-side="left"] {
   border-top-right-radius: 20px;
   border-bottom-right-radius: 20px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="popover-content"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="popover-content"] {
   background-color: #172343;
   border: 1px solid #353653;
   border-radius: 22px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="tooltip-content"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="tooltip-content"] {
   background-color: #2A2A42;
   border: 1px solid #353653;
   border-radius: 12px;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="alert"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="alert"] {
   background-color: #1D1D42;
   border: 1px solid #353653;
   border-radius: 20px;
 }
 
 /* 4. Tabs (src/components/ui/tabs.tsx) */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="tabs-list"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="tabs-list"] {
   background-color: #0C1B3C;
   border: 1px solid #232E50;
   border-radius: 9999px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="tabs-trigger"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="tabs-trigger"] {
   border-radius: 9999px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="tabs-trigger"][data-state="active"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="tabs-trigger"][data-state="active"] {
   background-color: #1D1D42;
   border: 1px solid #353653;
   color: #F2F2F3;
 }
 
 /* 5. Code Cards, Copy Buttons & Message Actions */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="code-card"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="code-card"] {
   background-color: #0C1B3C;
   border: 1px solid #232E50;
   border-radius: 16px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="code-card"] button,
-html:root[data-hermes-theme="hermes-midnight"] .aui-button-icon,
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_user-bubble-actions"] button {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="code-card"] button,
+html:root[data-hermes-theme="hermes-mobile"] .aui-button-icon,
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="aui_user-bubble-actions"] button {
   border-radius: 9999px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="code-card"] button:hover,
-html:root[data-hermes-theme="hermes-midnight"] .aui-button-icon:hover,
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_user-bubble-actions"] button:hover {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="code-card"] button:hover,
+html:root[data-hermes-theme="hermes-mobile"] .aui-button-icon:hover,
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="aui_user-bubble-actions"] button:hover {
   background-color: #17284E;
 }
 
 /* 6. Right-Side / Secondary Pane Tabs, Tree Rows & Terminal Controls */
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="pane-tab"] {
   border-radius: 9999px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab"][aria-selected="true"] {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="pane-tab"][aria-selected="true"] {
   background-color: #1D1D42;
   border: 1px solid #353653;
   color: #F2F2F3;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab-close"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab-scroll-left"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab-scroll-right"],
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="terminal-instance"] button {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="pane-tab-close"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="pane-tab-scroll-left"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="pane-tab-scroll-right"],
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="terminal-instance"] button {
   border-radius: 9999px;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab-close"]:hover,
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab-scroll-left"]:hover,
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="pane-tab-scroll-right"]:hover,
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="terminal-instance"] button:hover {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="pane-tab-close"]:hover,
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="pane-tab-scroll-left"]:hover,
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="pane-tab-scroll-right"]:hover,
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="terminal-instance"] button:hover {
   background-color: #17284E;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-slot="tree-row"],
-html:root[data-hermes-theme="hermes-midnight"] .group\\/review-row {
+html:root[data-hermes-theme="hermes-mobile"] [data-slot="tree-row"],
+html:root[data-hermes-theme="hermes-mobile"] .group\\/review-row {
   border-radius: 10px;
 }
 
 /* ── D · COMPOSER PILL LOCK (must stay last) ─────────────────────────────────────────────────
    The generic [data-size][data-variant] button rules in section C would otherwise repaint the
    model and effort pills. Re-assert: transparent at rest, #17284E on hover, always a circle. */
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-tools :is([data-tour="model-pill"], [data-testid="reasoning-pill"]),
-html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button {
+html:root[data-hermes-theme="hermes-mobile"] [data-portal-composer] .portal-composer-tools :is([data-tour="model-pill"], [data-testid="reasoning-pill"]),
+html:root[data-hermes-theme="hermes-mobile"] .portal-composer-model button {
   background-color: transparent !important;
   background-image: none !important;
   border-color: transparent !important;
@@ -2615,8 +2615,8 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button {
   color: #F2F2F3 !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-tools :is([data-tour="model-pill"], [data-testid="reasoning-pill"]):is(:hover, [data-state="open"], [aria-expanded="true"]),
-html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button:is(:hover, [data-state="open"], [aria-expanded="true"]) {
+html:root[data-hermes-theme="hermes-mobile"] [data-portal-composer] .portal-composer-tools :is([data-tour="model-pill"], [data-testid="reasoning-pill"]):is(:hover, [data-state="open"], [aria-expanded="true"]),
+html:root[data-hermes-theme="hermes-mobile"] .portal-composer-model button:is(:hover, [data-state="open"], [aria-expanded="true"]) {
   background-color: #17284E !important;
   border-color: transparent !important;
   border-radius: 9999px !important;
@@ -2631,7 +2631,7 @@ function installEffortScrub() {
 
   let drag = null
 
-  const isMidnight = () => document.documentElement.dataset.hermesTheme === 'hermes-midnight'
+  const isMobile = () => document.documentElement.dataset.hermesTheme === 'hermes-mobile'
 
   const itemsOf = (group) => Array.from(group.querySelectorAll(':scope > [data-slot="dropdown-menu-radio-item"]'))
 
@@ -2665,7 +2665,7 @@ function installEffortScrub() {
   }
 
   const onPointerDown = (event) => {
-    if (!isMidnight() || event.button !== 0) {
+    if (!isMobile() || event.button !== 0) {
       return
     }
 
@@ -2699,7 +2699,7 @@ function installEffortScrub() {
     if (!drag || event.pointerId !== drag.pointerId) {
       return
     }
-    if (!isMidnight() || !drag.group.isConnected) {
+    if (!isMobile() || !drag.group.isConnected) {
       drag = null
       return
     }
@@ -2760,7 +2760,7 @@ function installEffortStarfield() {
   let rafId = 0
   let lastTick = 0
 
-  const isMidnight = () => document.documentElement.dataset.hermesTheme === 'hermes-midnight'
+  const isMobile = () => document.documentElement.dataset.hermesTheme === 'hermes-mobile'
   const isReducedMotion = () =>
     typeof window !== 'undefined' &&
     typeof window.matchMedia === 'function' &&
@@ -2932,7 +2932,7 @@ function installEffortStarfield() {
 
   const tick = (now) => {
     rafId = 0
-    if (!isMidnight() || states.size === 0 || isReducedMotion()) {
+    if (!isMobile() || states.size === 0 || isReducedMotion()) {
       stopLoop()
       return
     }
@@ -2951,7 +2951,7 @@ function installEffortStarfield() {
   }
 
   const syncAll = () => {
-    if (!isMidnight()) {
+    if (!isMobile()) {
       for (const state of states.values()) {
         state.canvas.remove()
       }
@@ -3024,8 +3024,8 @@ function installEffortStarfield() {
 }
 
 export default {
-  id: 'hermes-midnight',
-  name: 'Hermes Midnight',
+  id: 'hermes-mobile',
+  name: 'Hermes Mobile',
   register(ctx) {
     const face = installFont()
     const disposeEffortScrub = installEffortScrub()
@@ -3040,19 +3040,19 @@ export default {
     })
 
     ctx.register({
-      id: 'hermes-midnight-theme',
+      id: 'hermes-mobile-theme',
       area: THEMES_AREA,
       data: {
-        name: 'hermes-midnight',
-        label: 'Hermes Midnight',
+        name: 'hermes-mobile',
+        label: 'Hermes Mobile',
         description: 'Deep navy surfaces, Nunito Sans typography, and soft cobalt accents.',
-        colors: MIDNIGHT_COLORS,
-        darkColors: MIDNIGHT_COLORS,
+        colors: MOBILE_COLORS,
+        darkColors: MOBILE_COLORS,
         typography: {
           fontSans: FONT_STACK,
           fontMono: '"JetBrains Mono", "Cascadia Code", "DejaVu Sans Mono", ui-monospace, Menlo, Monaco, Consolas, monospace'
         },
-        customCSS: MIDNIGHT_CSS
+        customCSS: MOBILE_CSS
       }
     })
   }

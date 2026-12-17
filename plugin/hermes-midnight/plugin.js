@@ -154,31 +154,33 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-simple-panel-toggle:hover
   border-radius: 28px !important;
 }
 
+/* Composer surface: flat, solid matte deep-navy (mobile reference #0C1B3C), a crisp
+   subtle 1px rim (#232E50) and zero shadow at rest. No gradient, no glass, no rim
+   light — the mobile field is a flat fill, so the desktop composer must read the same. */
 html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"].dark [data-portal-composer] [data-slot="composer-surface"],
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"].dark [data-portal-composer] [data-slot="composer-surface"]:focus-within {
-  --composer-fill: transparent !important;
-  background: linear-gradient(180deg, rgba(26, 39, 76, 0.88) 0%, rgba(17, 26, 54, 0.94) 100%) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(118, 146, 218, 0.24) !important;
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] [data-slot="composer-surface"] {
+  --composer-fill: #0C1B3C !important;
+  background: #0C1B3C !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid #232E50 !important;
   border-radius: 28px !important;
   min-height: 48px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 6px 24px rgba(0, 0, 0, 0.35) !important;
-  transition: border-color 140ms ease, box-shadow 140ms ease;
+  box-shadow: none !important;
+  transition: border-color 140ms ease;
 }
 
 html:root[data-hermes-theme="hermes-midnight"] [data-slot="composer-surface"] > [class*="bg-(--composer-fill)"] {
   background-color: transparent !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"].dark [data-portal-composer] [data-slot="composer-surface"]:focus-within {
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"].dark [data-portal-composer] [data-slot="composer-surface"]:focus-within,
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] [data-slot="composer-surface"]:focus-within {
+  background: #0C1B3C !important;
+  background-image: none !important;
   border-color: rgba(72, 123, 242, 0.55) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
-    0 0 0 1px rgba(72, 123, 242, 0.22),
-    0 6px 24px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: none !important;
 }
 
 html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-edge {
@@ -186,31 +188,84 @@ html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-co
 }
 
 html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-portal-composer] [data-slot="composer-rich-input"]:is(:empty, [data-empty])::before {
-  color: #6E7A96 !important;
+  color: #6E7B9B !important;
 }
 
 html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-portal-composer] :is(.portal-composer-placeholder, .portal-composer-placeholder-word) {
-  color: #7C86A2 !important;
+  color: #6E7B9B !important;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is([data-slot="composer-above"], .status-drawer-content) > * {
+/* Transient status line directly above the composer ("Plotting...", 0:31): flat #101E45
+   with a 1px #272F51 rim, full pill radius, no glass or highlight. */
+html:root[data-hermes-theme="hermes-midnight"] :is([data-portal-composer], [data-slot="composer-dock"]) [data-slot="composer-above"] > * {
   border-radius: 9999px !important;
-  background-color: rgba(26, 39, 76, 0.78);
-  border: 1px solid rgba(118, 146, 218, 0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background-color: #101E45 !important;
+  background-image: none !important;
+  border: 1px solid #272F51 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
 }
 
+/* "n tasks running" drawer: the wrapper stays bare; the card inside carries the surface.
+   On mobile this reads as another rounded pill like the input, so drop the squared
+   drawer-tab look (top-only radius against the composer) and float it clear. */
+html:root[data-hermes-theme="hermes-midnight"] .status-drawer-content > [data-slot="composer-status-stack"] {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .status-drawer-content [data-slot="composer-status-stack"] > :is(div[class*="rounded-t-2xl"], div[class*="bg-(--composer-fill)"]) {
+  background-color: #0C1B3C !important;
+  background-image: none !important;
+  border: 1px solid #232E50 !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #D5D9EA !important;
+  margin-bottom: 8px !important;
+}
+
+/* A second row or an expanded section turns the capsule into a soft card: a full
+   pill radius would bite into the rows. */
+html:root[data-hermes-theme="hermes-midnight"] .status-drawer-content [data-slot="composer-status-stack"] > :is(div[class*="rounded-t-2xl"], div[class*="bg-(--composer-fill)"]):is(:has(.status-section-body), :has([data-slot="status-stack-section"] + [data-slot="status-stack-section"])) {
+  border-radius: 22px !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .status-drawer-content [data-slot="composer-status-stack"] :is(.status-section-trigger, .status-row-content, .status-row) {
+  color: #D5D9EA !important;
+}
+
+/* Toasts (components/notifications.tsx): the flat deep-navy capsule language of the
+   composer instead of the elevated grey-purple card. Tone accents stay with the app. */
+html:root[data-hermes-theme="hermes-midnight"] :is(.hermes-toast-surface, .hermes-toast-controls) {
+  background-color: #0C1B3C !important;
+  background-image: none !important;
+  border: 1px solid #232E50 !important;
+  border-radius: 24px !important;
+  color: #F2F2F3 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Add / mic / more / queue sit directly on the flat composer fill at rest, like the
+   mobile "+"; only hover lifts them onto a slightly lighter disc. */
 html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is(.portal-composer-attach, .portal-composer-mic, .portal-composer-more, .portal-composer-queue),
 html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is(.portal-dictation-strip, .portal-voice-strip) button:not(.portal-composer-send):not(.portal-voice-end) {
   border-radius: 9999px !important;
-  background-color: #172343;
+  background-color: transparent !important;
   color: #F2F2F3;
 }
 
 html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is(.portal-composer-attach, .portal-composer-mic, .portal-composer-more, .portal-composer-queue):hover,
 html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is(.portal-dictation-strip, .portal-voice-strip) button:not(.portal-composer-send):not(.portal-voice-end):hover {
-  background-color: #1D1D42;
+  background-color: #17284E !important;
   color: #F2F2F3;
 }
 

@@ -224,17 +224,34 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] 
   color: #F2F2F3;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-content"],
-:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-sub-content"],
-:root[data-hermes-theme="hermes-midnight"] [data-slot="select-content"],
-:root[data-hermes-theme="hermes-midnight"] [data-slot="popover-content"],
-:root[data-hermes-theme="hermes-midnight"] [data-slot="context-menu-content"],
-:root[data-hermes-theme="hermes-midnight"] [data-slot="dialog-content"] {
-  background-color: #172343;
-  border: 1px solid #353653;
-  border-radius: 22px;
-  color: #C5C5D3;
-  box-shadow: 0 0 28px rgba(72, 123, 242, 0.12);
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-content"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-sub-content"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="select-content"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="popover-content"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="context-menu-content"],
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="dialog-content"] {
+  background-color: #172343 !important;
+  border: 1px solid #353653 !important;
+  border-radius: 22px !important;
+  color: #C5C5D3 !important;
+  box-shadow: 0 0 28px rgba(72, 123, 242, 0.12) !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-content"] [data-slot="badge"] {
+  border-radius: 9999px !important;
+  background-color: #2D2D4E !important;
+  border: 1px solid #353653 !important;
+  color: #C5C5D3 !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button,
+html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button:hover,
+html:root[data-hermes-theme="hermes-midnight"] .portal-composer-model button[data-state="open"] {
+  background-color: #2D2D4E !important;
+  border: 1px solid #353653 !important;
+  border-radius: 9999px !important;
+  color: #F2F2F3 !important;
+  font-weight: 600 !important;
 }
 
 :root[data-hermes-theme="hermes-midnight"] [data-slot="tooltip-content"] {

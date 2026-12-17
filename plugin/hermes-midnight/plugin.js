@@ -91,14 +91,26 @@ html:root[data-hermes-theme="hermes-midnight"] {
 }
 
 :root[data-hermes-theme="hermes-midnight"] .portal-session-row {
-  border-radius: 16px;
+  border-radius: 9999px;
   color: #C5C5D3;
 }
 
-:root[data-hermes-theme="hermes-midnight"] .portal-session-row[aria-current="page"] {
+html:root[data-hermes-theme="hermes-midnight"] .portal-session-row[aria-current="page"] {
   background-color: #1D1D42;
   color: #F2F2F3;
   box-shadow: 0 0 0 1px #353653;
+  border-radius: 9999px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar .portal-sidebar-search-toggle {
+  border-radius: 9999px;
+  background-color: #172343;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar .portal-sidebar-search-toggle:hover {
+  background-color: #1D1D42;
+  color: #F2F2F3;
 }
 
 :root[data-hermes-theme="hermes-midnight"] [data-slot="composer-dock"] {
@@ -117,15 +129,35 @@ html:root[data-hermes-theme="hermes-midnight"] {
   box-shadow: 0 0 24px rgba(72, 123, 242, 0.08);
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-tour="model-pill"],
-:root[data-hermes-theme="hermes-midnight"] [data-testid="reasoning-pill"] {
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is(.portal-composer-attach, .portal-composer-mic, .portal-composer-more, .portal-composer-queue),
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is(.portal-dictation-strip, .portal-voice-strip) button:not(.portal-composer-send):not(.portal-voice-end) {
+  border-radius: 9999px !important;
+  background-color: #172343;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is(.portal-composer-attach, .portal-composer-mic, .portal-composer-more, .portal-composer-queue):hover,
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is(.portal-dictation-strip, .portal-voice-strip) button:not(.portal-composer-send):not(.portal-voice-end):hover {
+  background-color: #1D1D42;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is(.portal-composer-send, .portal-composer-talk) {
+  border-radius: 9999px !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-stop {
+  border-radius: 9999px !important;
+  background-color: #503549;
+  color: #EF4549;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-tools :is([data-tour="model-pill"], [data-testid="reasoning-pill"], .portal-approvals-off) {
   background-color: #2D2D4E;
   border: 1px solid #353653;
-  border-radius: 18px;
-  height: 36px;
+  border-radius: 9999px !important;
   color: #F2F2F3;
-  font-weight: 700;
-  font-size: 13px;
+  font-weight: 600;
 }
 
 /* User bubble. Keeps the app's own text size and line height (the FigCraft 17px is
@@ -139,12 +171,12 @@ html:root[data-hermes-theme="hermes-midnight"] {
   color: #F2F2F3;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_msg-actions"] button {
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] :is([data-slot="aui_msg-actions"], [data-slot="aui_user-bubble-actions"]) button {
   color: #898AA5;
-  border-radius: 22px;
+  border-radius: 9999px;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_msg-actions"] button:hover {
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] :is([data-slot="aui_msg-actions"], [data-slot="aui_user-bubble-actions"]) button:hover {
   background-color: #172343;
   color: #F2F2F3;
 }
@@ -171,12 +203,6 @@ html:root[data-hermes-theme="hermes-midnight"] {
   border-bottom: 1px solid #353653;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-slot="switch"] {
-  width: 52px;
-  height: 32px;
-  border-radius: 16px;
-}
-
 :root[data-hermes-theme="hermes-midnight"] [data-slot="switch"][data-state="checked"] {
   background-color: #487BF2;
 }
@@ -186,8 +212,6 @@ html:root[data-hermes-theme="hermes-midnight"] {
 }
 
 :root[data-hermes-theme="hermes-midnight"] [data-slot="switch-thumb"] {
-  width: 26px;
-  height: 26px;
   background-color: #F2F2F3;
 }
 

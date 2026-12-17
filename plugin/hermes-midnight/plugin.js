@@ -103,12 +103,44 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-session-row[aria-current=
 }
 
 html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar .portal-sidebar-search-toggle {
-  border-radius: 9999px;
+  border-radius: 9999px !important;
   background-color: #172343;
   color: #F2F2F3;
 }
 
 html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar .portal-sidebar-search-toggle:hover {
+  background-color: #1D1D42;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar .portal-new-session {
+  border-radius: 9999px;
+  background-color: #172343;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-sidebar .portal-new-session > button:hover {
+  background-color: #1D1D42;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-zone-tabstrip] [role="tab"] {
+  border-radius: 9999px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-zone-tabstrip] [role="tab"][data-active="true"] {
+  background-color: #1D1D42;
+  border: 1px solid #353653;
+  border-radius: 9999px;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-simple-panel-toggle {
+  border-radius: 9999px !important;
+  background-color: #172343;
+  border-color: #353653;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-simple-panel-toggle:hover {
   background-color: #1D1D42;
   color: #F2F2F3;
 }
@@ -152,12 +184,16 @@ html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-co
   color: #EF4549;
 }
 
-html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-tools :is([data-tour="model-pill"], [data-testid="reasoning-pill"], .portal-approvals-off) {
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-tools :is([data-tour="model-pill"], [data-testid="reasoning-pill"]) {
   background-color: #2D2D4E;
   border: 1px solid #353653;
   border-radius: 9999px !important;
   color: #F2F2F3;
   font-weight: 600;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-approvals-off {
+  border-radius: 9999px !important;
 }
 
 /* User bubble. Keeps the app's own text size and line height (the FigCraft 17px is

@@ -151,15 +151,54 @@ html:root[data-hermes-theme="hermes-midnight"] .portal-simple-panel-toggle:hover
 }
 
 :root[data-hermes-theme="hermes-midnight"] [data-slot="composer-root"] {
-  border-radius: 24px;
+  border-radius: 28px !important;
 }
 
-:root[data-hermes-theme="hermes-midnight"] [data-slot="composer-surface"] {
-  background-color: #172343;
-  border: 1px solid #353653;
-  border-radius: 24px;
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"].dark [data-portal-composer] [data-slot="composer-surface"],
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"].dark [data-portal-composer] [data-slot="composer-surface"]:focus-within {
+  --composer-fill: transparent !important;
+  background: linear-gradient(180deg, rgba(26, 39, 76, 0.88) 0%, rgba(17, 26, 54, 0.94) 100%) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(118, 146, 218, 0.24) !important;
+  border-radius: 28px !important;
   min-height: 48px;
-  box-shadow: 0 0 24px rgba(72, 123, 242, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 6px 24px rgba(0, 0, 0, 0.35) !important;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="composer-surface"] > [class*="bg-(--composer-fill)"] {
+  background-color: transparent !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"].dark [data-portal-composer] [data-slot="composer-surface"]:focus-within {
+  border-color: rgba(72, 123, 242, 0.55) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 0 0 1px rgba(72, 123, 242, 0.22),
+    0 6px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] .portal-composer-edge {
+  display: none !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-portal-composer] [data-slot="composer-rich-input"]:is(:empty, [data-empty])::before {
+  color: #6E7A96 !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"][data-shell="portal"] [data-portal-composer] :is(.portal-composer-placeholder, .portal-composer-placeholder-word) {
+  color: #7C86A2 !important;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is([data-slot="composer-above"], .status-drawer-content) > * {
+  border-radius: 9999px !important;
+  background-color: rgba(26, 39, 76, 0.78);
+  border: 1px solid rgba(118, 146, 218, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 html:root[data-hermes-theme="hermes-midnight"] [data-portal-composer] :is(.portal-composer-attach, .portal-composer-mic, .portal-composer-more, .portal-composer-queue),
@@ -808,7 +847,20 @@ html:root[data-hermes-theme="hermes-midnight"]
 
 html:root[data-hermes-theme="hermes-midnight"]
   [data-model-picker-surface="true"]
-  [data-slot="dropdown-menu-radio-group"]::after {
+  [data-slot="dropdown-menu-radio-group"] > canvas[data-hm-effort-canvas="true"] {
+  position: absolute;
+  z-index: 1;
+  top: var(--hm-track-top);
+  left: 6px;
+  width: calc(100% - 12px);
+  height: var(--hm-track-h);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-model-picker-surface="true"]
+  [data-slot="dropdown-menu-radio-group"]:not(:has(> canvas[data-hm-effort-canvas]))::after {
   content: "";
   position: absolute;
   z-index: 1;
@@ -948,7 +1000,7 @@ html:root[data-hermes-theme="hermes-midnight"]
 @media (prefers-reduced-motion: reduce) {
   html:root[data-hermes-theme="hermes-midnight"]
     [data-model-picker-surface="true"]
-    [data-slot="dropdown-menu-radio-group"]::after {
+    [data-slot="dropdown-menu-radio-group"]:not(:has(> canvas[data-hm-effort-canvas]))::after {
     transition: none;
   }
 }
@@ -1108,14 +1160,291 @@ function installEffortScrub() {
   }
 }
 
+function installEffortStarfield() {
+  if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') {
+    return () => {}
+  }
+
+  const GROUP_SELECTOR = '[data-model-picker-surface="true"] [data-slot="dropdown-menu-radio-group"]'
+  const STAR_COUNT = 320
+  const COLORS = ['#FFFFFF', '#DCE7FF', '#9CB8FF']
+  const states = new Map()
+  let rafId = 0
+  let lastTick = 0
+
+  const isMidnight = () => document.documentElement.dataset.hermesTheme === 'hermes-midnight'
+  const isReducedMotion = () =>
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  const makeStars = () => {
+    const stars = []
+    for (let i = 0; i < STAR_COUNT; i++) {
+      stars.push({
+        u: Math.random(),
+        v: Math.random(),
+        size: 0.65 + Math.random() * 0.7,
+        alpha: 0.35 + Math.random() * 0.65,
+        speed: 0.14 + Math.random() * 0.42,
+        phase: Math.random() * Math.PI * 2,
+        band: i % 3 === 0 ? 0 : i % 3 === 1 ? 1 : 2
+      })
+    }
+    return stars
+  }
+
+  const measureGroup = (group) => {
+    const rect = group.getBoundingClientRect()
+    const w = Math.max(0, rect.width - 12)
+    const h = 36
+    const items = Array.from(group.querySelectorAll(':scope > [data-slot="dropdown-menu-radio-item"]'))
+    let activeIndex = items.findIndex((el) => el.dataset.state === 'checked')
+    if (activeIndex < 0) activeIndex = 0
+    const count = Math.max(1, items.length)
+    const progress = count > 1 ? activeIndex / (count - 1) : 0
+    let targetThumbX = w * ((activeIndex + 0.5) / count)
+    if (items[activeIndex]) {
+      const itemRect = items[activeIndex].getBoundingClientRect()
+      if (itemRect.width > 0) {
+        targetThumbX = itemRect.left + itemRect.width / 2 - (rect.left + 6)
+      }
+    }
+    return { w, h, progress, targetThumbX: Math.max(0, Math.min(w, targetThumbX)) }
+  }
+
+  const renderState = (state, dt, now) => {
+    const { group, canvas, ctx, stars } = state
+    const { w, h, progress, targetThumbX } = measureGroup(group)
+    if (w <= 2 || h <= 2) return
+
+    const dpr = Math.min(3, Math.max(1, window.devicePixelRatio || 1))
+    const pw = Math.round(w * dpr)
+    const ph = Math.round(h * dpr)
+    if (canvas.width !== pw || canvas.height !== ph) {
+      canvas.width = pw
+      canvas.height = ph
+    }
+
+    if (dt === 0 || state.thumbX === null) {
+      state.thumbX = targetThumbX
+      state.progress = progress
+    } else {
+      const k = 1 - Math.exp(-dt * 14)
+      state.thumbX += (targetThumbX - state.thumbX) * k
+      state.progress += (progress - state.progress) * k
+    }
+
+    const thumbX = state.thumbX
+    const prog = state.progress
+    const cy = h / 2
+    const suction = Math.max(0, (prog - 0.72) / 0.28)
+    const pullRadius = Math.max(72, w * 0.36)
+    const warp = prog * prog
+    const fillW = Math.max(1, Math.min(w, thumbX))
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.clearRect(0, 0, w, h)
+
+    ctx.save()
+    ctx.beginPath()
+    ctx.roundRect(0, 0, w, h, h / 2)
+    ctx.clip()
+
+    const bgGrad = ctx.createLinearGradient(0, 0, Math.min(w, thumbX + 18), 0)
+    bgGrad.addColorStop(0, 'rgba(72, 123, 242, 0.08)')
+    bgGrad.addColorStop(0.65, `rgba(72, 123, 242, ${0.12 + prog * 0.10})`)
+    bgGrad.addColorStop(1, 'rgba(130, 175, 255, 0.0)')
+    ctx.fillStyle = bgGrad
+    ctx.fillRect(0, 0, Math.min(w, thumbX + 18), h)
+
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i]
+      let x = s.u * w
+      let xNorm = Math.max(0, Math.min(1, x / fillW))
+
+      if (dt > 0) {
+        const dist = Math.max(0, thumbX - x)
+        const nearSuction = suction > 0 && dist < pullRadius ? Math.pow(1 - dist / pullRadius, 1.5) * suction : 0
+        const speedMult = (0.05 + 0.34 * prog) * (0.35 + 1.85 * xNorm * xNorm) + nearSuction * 0.55
+        s.u += s.speed * speedMult * dt
+        x = s.u * w
+        if (x > thumbX + 14 || s.u > 1.02) {
+          s.u = Math.random() * 0.04
+          s.v = Math.random()
+          x = s.u * w
+        }
+        xNorm = Math.max(0, Math.min(1, x / fillW))
+      }
+
+      if (x > thumbX + 12) continue
+
+      let fade = 1
+      if (x > thumbX - 4) {
+        fade = Math.max(0, 1 - (x - (thumbX - 4)) / 16)
+      }
+      const edgeFade = Math.min(1, x / 10)
+      const twinkle = 0.78 + 0.22 * Math.sin(now * 0.003 + s.phase)
+      const intensity = 0.28 + 0.72 * Math.pow(xNorm, 0.75) * (0.35 + 0.65 * prog)
+      const alpha = Math.min(1, s.alpha * intensity * twinkle * fade * edgeFade)
+      if (alpha <= 0.02) continue
+
+      const baseY = 2 + s.v * (h - 4)
+      const distToThumb = Math.max(0, thumbX - x)
+      const pull = suction > 0 && distToThumb < pullRadius ? suction * Math.pow(1 - distToThumb / pullRadius, 1.65) : 0
+      let drawY = baseY + (cy - baseY) * (0.8 * pull)
+      if (suction > 0 && distToThumb < 18) {
+        drawY += Math.sin(now * 0.012 + s.phase) * 1.4 * suction
+      }
+
+      const streakLen = xNorm * xNorm * (0.2 + warp * 18) + pull * 11
+      ctx.globalAlpha = alpha
+
+      if (streakLen < 1.25) {
+        ctx.fillStyle = COLORS[s.band]
+        ctx.beginPath()
+        ctx.arc(x, drawY, s.size * 0.62, 0, Math.PI * 2)
+        ctx.fill()
+      } else {
+        const tailX = Math.max(0, x - streakLen)
+        const tailY = baseY + (cy - baseY) * (0.52 * pull)
+        ctx.strokeStyle = COLORS[s.band]
+        ctx.lineWidth = Math.max(0.7, s.size * (0.75 + 0.35 * xNorm))
+        ctx.lineCap = 'round'
+        ctx.beginPath()
+        ctx.moveTo(tailX, tailY)
+        ctx.lineTo(x, drawY)
+        ctx.stroke()
+      }
+    }
+
+    if (suction > 0.05) {
+      ctx.globalAlpha = 0.32 * suction
+      const core = ctx.createRadialGradient(thumbX, cy, 0, thumbX, cy, 18)
+      core.addColorStop(0, 'rgba(220, 235, 255, 0.95)')
+      core.addColorStop(0.45, 'rgba(130, 178, 255, 0.45)')
+      core.addColorStop(1, 'rgba(72, 123, 242, 0)')
+      ctx.fillStyle = core
+      ctx.beginPath()
+      ctx.arc(thumbX, cy, 18, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    ctx.restore()
+    ctx.globalAlpha = 1
+  }
+
+  const stopLoop = () => {
+    if (rafId) {
+      cancelAnimationFrame(rafId)
+      rafId = 0
+    }
+    lastTick = 0
+  }
+
+  const tick = (now) => {
+    rafId = 0
+    if (!isMidnight() || states.size === 0 || isReducedMotion()) {
+      stopLoop()
+      return
+    }
+    const dt = lastTick ? Math.min(0.05, (now - lastTick) / 1000) : 0.016
+    lastTick = now
+    for (const [group, state] of states) {
+      if (!group.isConnected) {
+        states.delete(group)
+        continue
+      }
+      renderState(state, dt, now)
+    }
+    if (states.size > 0) {
+      rafId = requestAnimationFrame(tick)
+    }
+  }
+
+  const syncAll = () => {
+    if (!isMidnight()) {
+      for (const state of states.values()) {
+        state.canvas.remove()
+      }
+      states.clear()
+      stopLoop()
+      return
+    }
+
+    const found = new Set(document.querySelectorAll(GROUP_SELECTOR))
+    for (const [group, state] of states) {
+      if (!found.has(group) || !group.isConnected) {
+        state.canvas.remove()
+        states.delete(group)
+      }
+    }
+
+    for (const group of found) {
+      if (!states.has(group)) {
+        let canvas = group.querySelector(':scope > canvas[data-hm-effort-canvas="true"]')
+        if (!canvas) {
+          canvas = document.createElement('canvas')
+          canvas.dataset.hmEffortCanvas = 'true'
+          canvas.setAttribute('aria-hidden', 'true')
+          group.appendChild(canvas)
+        }
+        const ctx = canvas.getContext('2d')
+        if (!ctx) continue
+        const state = {
+          group,
+          canvas,
+          ctx,
+          stars: makeStars(),
+          thumbX: null,
+          progress: 0
+        }
+        states.set(group, state)
+        renderState(state, 0, performance.now())
+      } else if (isReducedMotion()) {
+        renderState(states.get(group), 0, performance.now())
+      }
+    }
+
+    if (states.size > 0 && !isReducedMotion() && !rafId) {
+      lastTick = 0
+      rafId = requestAnimationFrame(tick)
+    } else if ((states.size === 0 || isReducedMotion()) && rafId) {
+      stopLoop()
+    }
+  }
+
+  const observer = new MutationObserver(() => syncAll())
+  observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['data-state', 'data-hermes-theme']
+  })
+  window.addEventListener('resize', syncAll, { passive: true })
+  syncAll()
+
+  return () => {
+    stopLoop()
+    observer.disconnect()
+    window.removeEventListener('resize', syncAll)
+    for (const state of states.values()) {
+      state.canvas.remove()
+    }
+    states.clear()
+  }
+}
+
 export default {
   id: 'hermes-midnight',
   name: 'Hermes Midnight',
   register(ctx) {
     const face = installFont()
     const disposeEffortScrub = installEffortScrub()
+    const disposeEffortStarfield = installEffortStarfield()
 
     ctx.onDispose(() => {
+      disposeEffortStarfield()
       disposeEffortScrub()
       if (face) {
         document.fonts.delete(face)

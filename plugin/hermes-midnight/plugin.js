@@ -67,6 +67,7 @@ html:root[data-hermes-theme="hermes-midnight"] {
   --portal-font-signal: var(--dt-font-chosen, "${FONT_FAMILY}"), var(--dt-font-sans);
   --portal-radius-card: 16px;
   --portal-radius-popover: 22px;
+  --portal-radius-settings-card: 22px;
   --portal-shadow-card: 0 0 24px rgba(72, 123, 242, 0.08);
   --portal-shadow-popover: 0 0 28px rgba(72, 123, 242, 0.12);
 }
@@ -224,6 +225,8 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] 
 }
 
 :root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-content"],
+:root[data-hermes-theme="hermes-midnight"] [data-slot="dropdown-menu-sub-content"],
+:root[data-hermes-theme="hermes-midnight"] [data-slot="select-content"],
 :root[data-hermes-theme="hermes-midnight"] [data-slot="popover-content"],
 :root[data-hermes-theme="hermes-midnight"] [data-slot="context-menu-content"],
 :root[data-hermes-theme="hermes-midnight"] [data-slot="dialog-content"] {
@@ -261,6 +264,470 @@ html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] 
   background-color: #0C0C2C;
   border-top: 1px solid #353653;
   color: #898AA5;
+}
+
+/* ── Left icon rail ────────────────────────────────────────────────────────
+   Rows: app/chat/sidebar/simplified-global-nav.tsx:188 (.portal-nav-row) and
+   app/redesign/portal-shell.css:449-493 (rest / hover / selected). */
+html:root[data-hermes-theme="hermes-midnight"] .portal-nav-row {
+  border-radius: 9999px;
+  color: #C5C5D3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-nav-row:hover {
+  background-color: #172343;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  .portal-nav-row:is(
+    [aria-current="page"],
+    [aria-expanded="true"][data-slot="global-nav-settings"],
+    [aria-expanded="true"][data-nav-spot="notifications"]
+  ) {
+  background-color: #1D1D42;
+  border: 1px solid #353653;
+  border-radius: 9999px;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  .portal-nav-row:is(
+    [aria-current="page"],
+    [aria-expanded="true"][data-slot="global-nav-settings"],
+    [aria-expanded="true"][data-nav-spot="notifications"]
+  )
+  .portal-nav-row-icon {
+  color: #487BF2;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-nav-search-btn {
+  border-radius: 9999px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-nav-search-btn:hover {
+  background-color: #172343;
+  color: #F2F2F3;
+}
+
+/* ── Chat thread surfaces ─────────────────────────────────────────────────
+   Code card: CodeCard in components/chat/code-card.tsx:12-22 renders
+   [data-slot="code-card"]; redesign.css:882-886 sets the resting fill. There
+   is no code header in this implementation. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] [data-slot="code-card"] {
+  --expandable-fade-from: #111535;
+  background-color: #111535;
+  border: 1px solid #353653;
+  border-radius: 16px;
+}
+
+/* Inline code: markdown-text.tsx:746 and redesign.css:872-879. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] :where(.aui-md :not(pre) > code, [data-slot="aui_user-inline-code"]) {
+  border-radius: 6px;
+  background-color: #2D2D4E;
+  color: #F2F2F3;
+}
+
+/* Tool cards: tool/fallback.tsx:741-746 (row, data-tool-open) and :1424-1430
+   (summarized group); redesign.css:928-940 and :1458-1465. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] [data-slot="tool-block"][data-tool-group][data-tool-summarized] {
+  overflow: hidden;
+  border: 1px solid #353653;
+  border-radius: 16px;
+  background-color: #1D1D42;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="aui_thread-content"]
+  :is([data-tool-group]:not([data-tool-summarized]), [data-tool-group][data-tool-summarized][data-tool-count="1"])
+  [data-tool-row][data-tool-open] {
+  border: 1px solid #353653;
+  border-radius: 16px;
+  background-color: #1D1D42;
+}
+
+/* Thinking / reasoning: message-parts.tsx:353-359 (disclosure) and :385-393
+   (body). Card padding keeps the row off the 1px rim. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] [data-slot="aui_thinking-disclosure"] {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #353653;
+  border-radius: 16px;
+  background-color: #1D1D42;
+}
+
+/* Markdown tables and quotes: markdown-table.tsx:157-160, markdown-text.tsx:762-778,
+   redesign.css:859-902. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] .aui-md .aui-md-table {
+  border-color: #353653;
+  border-radius: 16px;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] .aui-md table :is(th, td) {
+  border-color: #353653;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] .aui-md thead {
+  background-color: #1D1D42;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="aui_thread-content"] .aui-md blockquote {
+  border-inline-start-color: #487BF2;
+}
+
+/* ── Menus, popovers, context menus ──────────────────────────────────────
+   Item slots: dropdown-menu.tsx:574/600/632/773, context-menu.tsx:74/94,
+   select.tsx:122, command.tsx:170. Hover and keyboard highlight both paint. */
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],
+    [data-slot="context-menu-content"],
+    [data-slot="select-content"],
+    [data-slot="popover-content"]
+  )
+  :is(
+    [data-slot="dropdown-menu-item"],
+    [data-slot="dropdown-menu-checkbox-item"],
+    [data-slot="dropdown-menu-radio-item"],
+    [data-slot="dropdown-menu-sub-trigger"],
+    [data-slot="context-menu-item"],
+    [data-slot="context-menu-checkbox-item"],
+    [data-slot="select-item"],
+    [data-slot="command-item"]
+  ) {
+  border-radius: 12px;
+  color: #C5C5D3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],
+    [data-slot="context-menu-content"],
+    [data-slot="select-content"],
+    [data-slot="popover-content"]
+  )
+  :is(
+    [data-slot="dropdown-menu-item"],
+    [data-slot="dropdown-menu-checkbox-item"],
+    [data-slot="dropdown-menu-radio-item"],
+    [data-slot="dropdown-menu-sub-trigger"],
+    [data-slot="context-menu-item"],
+    [data-slot="context-menu-checkbox-item"],
+    [data-slot="select-item"],
+    [data-slot="command-item"]
+  ):is(:hover, :focus, [data-highlighted], [data-selected="true"], [data-state="open"]) {
+  background-color: #1D1D42;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  :is(
+    [data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],
+    [data-slot="context-menu-content"],
+    [data-slot="select-content"],
+    [data-slot="popover-content"]
+  )
+  [data-variant="destructive"]:is(:hover, :focus, [data-highlighted], [data-selected="true"]) {
+  background-color: #1D1D42;
+  color: #EF4549;
+}
+
+/* ── Segmented controls and settings tabs ─────────────────────────────────
+   SegmentedControl: components/ui/segmented-control.tsx:39-77
+   ([data-slot="segmented-control"], buttons use aria-pressed). Settings
+   subview tabs: app/settings/settings-subview-tabs.tsx:68-86. Page-header
+   segmented tabs: app/redesign/page-header.tsx:462-490. The pane tab strip
+   ([data-zone-tabstrip]) is excluded and keeps its pill rules above. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="segmented-control"] {
+  border-radius: 9999px;
+  background-color: #2D2D4E;
+  box-shadow: inset 0 0 0 1px #353653;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="segmented-control"] > button {
+  border-radius: 9999px;
+  color: #C5C5D3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="segmented-control"] > button:hover:not([aria-pressed="true"]) {
+  background-color: #4F5371;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="segmented-control"] > button[aria-pressed="true"] {
+  background-color: #4F5371;
+  color: #F2F2F3;
+  box-shadow: none;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-settings-tabs {
+  gap: 2px;
+  padding: 3px;
+  border-bottom: 0;
+  border-radius: 9999px;
+  background-color: #2D2D4E;
+  box-shadow: inset 0 0 0 1px #353653;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-settings-tab {
+  border-bottom: 0;
+  border-radius: 9999px;
+  color: #C5C5D3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-settings-tab:hover {
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-settings-tab[aria-selected="true"] {
+  background-color: #4F5371;
+  border-bottom-color: transparent;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-page-tabs[data-variant="segmented"] .portal-page-tabs-list {
+  border-radius: 9999px;
+  background-color: #2D2D4E;
+  box-shadow: inset 0 0 0 1px #353653;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-page-tabs[data-variant="segmented"] .portal-page-tabs-list > [role="tab"] {
+  border-radius: 9999px;
+  color: #C5C5D3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .portal-page-tabs[data-variant="segmented"] .portal-page-tabs-list > [role="tab"][aria-selected="true"] {
+  background-color: #4F5371;
+  color: #F2F2F3;
+}
+
+/* ── Settings cards ──────────────────────────────────────────────────────
+   Settings cards are .portal-card (app/redesign/page-section.css:62-72) and
+   .global-settings-card / .global-settings-disclosure
+   (app/settings/global-overviews.css:16-60, 951). Shape from FigCraft 07
+   Settings / 17 Look & Feel: #1D1D42 fill, 22px corners. */
+html:root[data-hermes-theme="hermes-midnight"] .portal-card,
+html:root[data-hermes-theme="hermes-midnight"] .global-settings-card,
+html:root[data-hermes-theme="hermes-midnight"] .global-settings-disclosure,
+html:root[data-hermes-theme="hermes-midnight"] .global-settings-disclosure-body {
+  border-radius: 22px;
+  background-color: #1D1D42;
+}
+
+/* ── Model picker ─────────────────────────────────────────────────────────
+   Dialog variant: components/model-picker.tsx:237-292 (Dialog -> Command ->
+   CommandInput/CommandList/DialogFooter). Scoped with :has([data-slot="command"])
+   so only the command-style dialog gets the picker chrome. */
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="dialog-content"]:has([data-slot="command"])
+  [data-slot="command"] {
+  background-color: #172343;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="dialog-content"]:has([data-slot="command"])
+  [data-slot="dialog-header"] {
+  border-bottom-color: #353653;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="dialog-content"]:has([data-slot="command"])
+  [data-slot="command-input-wrapper"] {
+  height: 2.75rem;
+  margin: 0.75rem 0.75rem 0.5rem;
+  padding-inline: 1rem;
+  border: 1px solid #353653;
+  border-radius: 9999px;
+  background-color: #0C0C2C;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="dialog-content"]:has([data-slot="command"])
+  [data-slot="command-input"] {
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="dialog-content"]:has([data-slot="command"])
+  [data-slot="command-input"]::placeholder {
+  color: #898AA5;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="dialog-content"]:has([data-slot="command"])
+  [data-slot="command-item"][data-selected="true"] {
+  box-shadow: inset 0 0 0 1px #487BF2;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="dialog-content"]:has([data-slot="command"])
+  [data-slot="command-group"] [cmdk-group-heading] {
+  background-color: transparent;
+  color: #898AA5;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="dialog-content"]:has([data-slot="command"])
+  [data-slot="command-separator"] {
+  background-color: #353653;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="dialog-content"]:has([data-slot="command"])
+  [data-slot="dialog-footer"] {
+  border-top: 1px solid #353653;
+  background-color: #172343;
+}
+
+/* Filter row and menus: app/shell/model-picker/filter-controls.tsx:272-345
+   (.mp-bar, .mp-search, .mp-control, .mp-menu) and
+   app/shell/model-picker/model-picker-filters.css:29-300. */
+html:root[data-hermes-theme="hermes-midnight"] .mp-search {
+  border: 1px solid #353653;
+  border-radius: 9999px;
+  background-color: #0C0C2C;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-search:has(:focus-visible) {
+  border-color: #487BF2;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-search-icon {
+  color: #898AA5;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-search-input {
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-search-input::placeholder {
+  color: #898AA5;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-control {
+  border: 1px solid #353653;
+  border-radius: 9999px;
+  background-color: #2D2D4E;
+  color: #C5C5D3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-control:hover {
+  background-color: #4F5371;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-control[aria-expanded="true"],
+html:root[data-hermes-theme="hermes-midnight"] .mp-control[data-applied="true"] {
+  background-color: #4F5371;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-menu,
+html:root[data-hermes-theme="hermes-midnight"] .mp-help-panel {
+  border: 1px solid #353653;
+  border-radius: 22px;
+  background-color: #172343;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-section-label {
+  color: #898AA5;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-option {
+  border-radius: 12px;
+  color: #C5C5D3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-option:hover {
+  background-color: #1D1D42;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-option:is([data-selected="true"], [aria-checked="true"]) {
+  background-color: #1D1D42;
+  box-shadow: inset 0 0 0 1px #487BF2;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-option-check-icon {
+  color: #487BF2;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-checkbox {
+  border-radius: 4px;
+  border-color: #4F5371;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-checkbox[data-checked="true"] {
+  border-color: #487BF2;
+  background-color: #487BF2;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] .mp-favorite-star[data-favorite="true"] {
+  color: #487BF2;
+}
+
+/* Model catalog rows: app/shell/model-catalog-menu.tsx:789-896, 1157-1228.
+   Rows are DropdownMenuSubTrigger (data-slot="dropdown-menu-sub-trigger")
+   inside [data-slot="model-catalog-menu"]; keyboard highlight is
+   data-kb-active, the current model carries a direct .codicon-check child. */
+html:root[data-hermes-theme="hermes-midnight"] [data-slot="model-catalog-menu"] [data-slot="dropdown-menu-sub-trigger"] {
+  border-radius: 12px;
+  color: #C5C5D3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="model-catalog-menu"]
+  [data-slot="dropdown-menu-sub-trigger"]:is(:hover, :focus, [data-state="open"], [data-kb-active]) {
+  background-color: #1D1D42;
+  color: #F2F2F3;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="model-catalog-menu"]
+  [data-slot="dropdown-menu-sub-trigger"][data-kb-active] {
+  box-shadow: inset 0 0 0 1px #487BF2;
+}
+
+html:root[data-hermes-theme="hermes-midnight"]
+  [data-slot="model-catalog-menu"]
+  [data-slot="dropdown-menu-sub-trigger"]:has(> .codicon-check) {
+  background-color: #1D1D42;
+  box-shadow: inset 0 0 0 1px #487BF2;
+  color: #F2F2F3;
+}
+
+/* ── Scrollbars and selection ─────────────────────────────────────────────
+   Base scrollbars: styles.css:1673-1701. Selection: styles.css:859-862. */
+html:root[data-hermes-theme="hermes-midnight"] *::-webkit-scrollbar-track,
+html:root[data-hermes-theme="hermes-midnight"] *::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] *::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: #353653;
+}
+
+html:root[data-hermes-theme="hermes-midnight"] *:hover::-webkit-scrollbar-thumb,
+html:root[data-hermes-theme="hermes-midnight"] *::-webkit-scrollbar-thumb:hover {
+  background-color: #4F5371;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html:root[data-hermes-theme="hermes-midnight"] {
+    scrollbar-color: #353653 transparent;
+    scrollbar-width: thin;
+  }
+}
+
+html:root[data-hermes-theme="hermes-midnight"]::selection,
+html:root[data-hermes-theme="hermes-midnight"] ::selection {
+  background-color: rgba(72, 123, 242, 0.35);
+  color: #F2F2F3;
 }
 `
 
